@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SplitText from "@/components/SplitText";
 
 export function Hero() {
   return (
@@ -10,14 +11,24 @@ export function Hero() {
       {/* Centered Content Container */}
       <div className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center px-6 text-center">
         
-        {/* Headline: Black text with Blue highlight */}
-        <h1
-          className="animate-fade-up mb-4 text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#0A0A0A] opacity-0 md:mb-6"
-          style={{ animationDelay: "0.2s" }}
+        {/* Headline: Black text with Blue highlight, revealed letter-by-letter */}
+        <SplitText
+          tag="h1"
+          text="We Build Brands That People Remember."
+          className="mb-4 text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#0A0A0A] md:mb-6"
+          splitType="chars"
+          delay={25}
+          duration={0.8}
+          ease="power3.out"
+          from={{ opacity: 0, y: 40 }}
+          to={{ opacity: 1, y: 0 }}
+          threshold={0.1}
+          rootMargin="-100px"
+          textAlign="center"
         >
           We Build <span className="text-[#6495ED]">Brands</span>
           <br className="hidden md:block" /> That People Remember.
-        </h1>
+        </SplitText>
 
         {/* Subheading: Dark grey text for contrast against white background */}
         <p
