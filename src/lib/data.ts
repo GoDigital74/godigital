@@ -59,14 +59,54 @@ export const solutions = [
 ] as const;
 
 export const industries = [
-  { name: "Home Decor", icon: "Sofa" },
-  { name: "Hospitality", icon: "Hotel" },
-  { name: "Healthcare", icon: "Stethoscope" },
-  { name: "Fashion", icon: "Shirt" },
-  { name: "Jewellery", icon: "Gem" },
-  { name: "Food & Beverage", icon: "UtensilsCrossed" },
-  { name: "Spiritual Stays", icon: "Landmark" },
-  { name: "Automobile", icon: "Car" },
+  {
+    name: "Home Decor",
+    icon: "Sofa",
+    image:
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Hospitality",
+    icon: "Hotel",
+    image:
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Healthcare",
+    icon: "Stethoscope",
+    image:
+      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Fashion",
+    icon: "Shirt",
+    image:
+      "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Jewellery",
+    icon: "Gem",
+    image:
+      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Food & Beverage",
+    icon: "UtensilsCrossed",
+    image:
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Spiritual Stays",
+    icon: "Landmark",
+    image:
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Automobile",
+    icon: "Car",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+  },
 ] as const;
 
 export const insights = [

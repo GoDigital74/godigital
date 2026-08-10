@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
+import Image from "next/image";
 import {
   Sofa,
   Hotel,
@@ -56,10 +57,12 @@ const cardVariants: Variants = {
 function IndustryCard({
   name,
   icon,
+  image,
   className = "",
 }: {
   name: string;
   icon: string;
+  image: string;
   className?: string;
 }) {
   const Icon = iconMap[icon];
@@ -67,18 +70,29 @@ function IndustryCard({
   return (
     <motion.div
       variants={cardVariants}
-      className={`industry-card group relative overflow-hidden rounded-2xl border border-white/5 bg-[#111827] p-6 shadow-sm transition-all duration-500 hover:border-[#6495ED]/40 hover:shadow-lg hover:shadow-[#6495ED]/10 ${className}`}
+      className={`industry-card group relative overflow-hidden rounded-2xl border border-white/5 bg-[#111827] shadow-sm transition-all duration-500 hover:border-white/15 ${className}`}
     >
-      {/* Simple radial glow fading in on hover */}
-      <div className="industry-card-glow absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      {/* Background photo */}
+      <Image
+        src={image}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"
+        className="object-cover opacity-40 transition-all duration-500 group-hover:scale-110 group-hover:opacity-55"
+      />
 
-      <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-[#6495ED]/10 text-[#6495ED] transition-all duration-500 group-hover:scale-110 group-hover:bg-[#6495ED]/15 group-hover:text-white">
-        {Icon && <Icon className="h-6 w-6" strokeWidth={1.75} />}
+      {/* Dark gradient so icon/text stay legible over the photo */}
+      <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A]/80 via-[#0A0A0A]/50 to-[#0A0A0A]/10" />
+
+      <div className="relative z-10 p-6">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6495ED]/10 text-[#6495ED] transition-transform duration-500 group-hover:scale-110">
+          {Icon && <Icon className="h-6 w-6" strokeWidth={1.75} />}
+        </div>
+
+        <h3 className="mt-4 text-base font-semibold text-gray-200 transition-colors duration-300 group-hover:text-white">
+          {name}
+        </h3>
       </div>
-
-      <h3 className="relative z-10 mt-4 text-base font-semibold text-gray-200 transition-colors duration-300 group-hover:text-[#6495ED]">
-        {name}
-      </h3>
     </motion.div>
   );
 }
@@ -138,6 +152,7 @@ export function Industries() {
               key={industry.name}
               name={industry.name}
               icon={industry.icon}
+              image={industry.image}
               className={
                 i === industries.length - 1 && industries.length % 2 !== 0
                   ? "col-span-2 sm:col-span-1 lg:col-span-1"
