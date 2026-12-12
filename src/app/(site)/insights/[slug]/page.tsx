@@ -219,39 +219,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </article>
 
-        {/* Lead CTA */}
-        <aside className="mx-auto max-w-3xl px-6 mt-16">
-          <div className="rounded-3xl bg-[#0A0A0A] p-8 md:p-12 text-white">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#6495ED] mb-3">
-              Free strategy call
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold leading-tight mb-4">
-              Want this working for your brand?
-            </h2>
-            <p className="text-gray-400 mb-8">
-              Get a free 30-minute audit of your ads, Shopify store or SEO from the GoDigital team.
-              350+ brands grown across India.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href="https://calendly.com/godigital74/30min?utm_source=website&utm_medium=blog&utm_campaign=post_cta"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-lg bg-[#6495ED] px-6 py-3 font-semibold text-white hover:bg-[#4F7DF3] transition-colors"
-              >
-                Book a Free Strategy Call
-              </a>
-              <a
-                href="https://wa.me/918076625588?text=Hi%20GoDigital%2C%20I%20read%20your%20blog%20and%20want%20to%20discuss%20my%20brand."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 font-semibold text-white hover:border-[#25D366] transition-colors"
-              >
-                WhatsApp Us
-              </a>
-            </div>
-          </div>
-        </aside>
 
       </main>
     </>
