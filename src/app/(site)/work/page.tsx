@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Our Work & Case Studies | GoDigital",
     description: "Explore our portfolio of systems that create real impact across platforms and industries. One purpose - growth.",
-    url: "https://godigitalagency.in/work",
+    url: "https://www.godigitalagency.in/work",
     images: ["/og-image.png"],
   },
   twitter: {
