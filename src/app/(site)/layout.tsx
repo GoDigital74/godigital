@@ -1,6 +1,7 @@
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 export default function SiteLayout({
   children,
@@ -8,17 +9,48 @@ export default function SiteLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "GoDigital Agency",
-    description: "Digital Marketing, Strategy, and Growth Agency.",
-    image: "https://godigitalagency.in/og-image.png",
-    url: "https://godigitalagency.in",
+    "@id": "https://www.godigitalagency.in/#business",
+    name: "GoDigital",
+    alternateName: ["Go Digital", "Go Digital Agency", "GoDigital Agency"],
+    description:
+      "GoDigital is a performance and digital marketing agency in Delhi helping D2C, ecommerce and retail brands grow with Meta Ads, Google Ads, Shopify development and SEO.",
+    image: "https://www.godigitalagency.in/og-image.png",
+    logo: "https://www.godigitalagency.in/icon.png",
+    url: "https://www.godigitalagency.in",
+    telephone: "+91-8076625588",
+    email: "godigital74@gmail.com",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "New Delhi",
-      addressRegion: "New Delhi",
+      streetAddress: "437/8A, Gali No 11, near Shalimar Park, East Rohtas Nagar, Shahdara",
+      addressLocality: "Delhi",
+      addressRegion: "Delhi",
+      postalCode: "110032",
       addressCountry: "IN",
     },
-    priceRange: "$$",
+    areaServed: ["Delhi NCR", "India"],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "19:00",
+      },
+    ],
+    founder: { "@type": "Person", name: "Aman Agarwal" },
+    sameAs: [
+      "https://www.linkedin.com/in/aman-agarwal17/",
+      "https://www.instagram.com/go_digital_agency.in/",
+    ],
+    knowsAbout: [
+      "Digital Marketing",
+      "Performance Marketing",
+      "Meta Ads",
+      "Google Ads",
+      "Shopify Development",
+      "SEO",
+      "Amazon Marketing",
+    ],
+    priceRange: "₹₹",
   };
 
   return (
@@ -32,6 +64,7 @@ export default function SiteLayout({
         {children}
         <Footer />
       </SmoothScroll>
+      <WhatsAppButton />
     </>
   );
 }

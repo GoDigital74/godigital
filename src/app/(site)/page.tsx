@@ -9,6 +9,7 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { GlobalPresence } from "@/components/sections/GlobalPresence";
 import { AllLogos } from "@/components/sections/AllLogos";
+import { ServicesFaq } from "@/components/sections/ServicesFaq";
 
 // 1. IMPORT YOUR SANITY CLIENT
 import { client } from "@/sanity/lib/client";
@@ -75,6 +76,7 @@ export default async function HomePage() {
           <AllLogos sanityLogos={sanityLogos} />
           <Insights posts={recentPosts} />
           <WhyUs />
+          <ServicesFaq />
           <FinalCTA />
         </main>
       </div>
