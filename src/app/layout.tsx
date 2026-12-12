@@ -23,9 +23,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.godigitalagency.in",
-  ),
+  metadataBase: new URL("https://www.godigitalagency.in"),
   title: {
     default: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     template: "%s | GoDigital",
