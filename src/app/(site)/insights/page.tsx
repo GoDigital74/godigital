@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Insights & Strategies | The GoDigital Journal",
     description: "Ideas, strategies, and lessons that drive growth. Real insights from the trenches of performance, branding, and commerce.",
-    url: "https://godigitalagency.in/insights",
+    url: "https://www.godigitalagency.in/insights",
     images: ["/og-image.png"],
   },
   twitter: {
