@@ -266,18 +266,7 @@ export default function ContactClient({ splineSlot }: { splineSlot: React.ReactN
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 font-medium mb-1">Email Us</p>
-                    <a href="mailto:godigital74@gmail.com" className="text-lg font-semibold text-white hover:text-[#79C267] transition-colors">godigital74@gmail.com</a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#2F7D4E]/20 flex items-center justify-center shrink-0 border border-[#2F7D4E]/30">
-                    <Phone className="w-5 h-5 text-[#79C267]" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium mb-1">Call or WhatsApp</p>
-                    <a href="tel:+918076625588" className="text-lg font-semibold text-white hover:text-[#79C267] transition-colors">+91 80766 25588</a>
-                    <a href="https://wa.me/918076625588?text=Hi%20GoDigital%2C%20I%27d%20like%20to%20discuss%20growing%20my%20brand." target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-[#79C267] mt-1 hover:underline">Chat on WhatsApp &rarr;</a>
+                    <p className="text-lg font-semibold text-white">godigital74@gmail.com</p>
                   </div>
                 </div>
                 
@@ -286,16 +275,8 @@ export default function ContactClient({ splineSlot }: { splineSlot: React.ReactN
                     <MapPin className="w-5 h-5 text-[#79C267]" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 font-medium mb-1">Visit Our Office</p>
-                    <a
-                      href="https://maps.google.com/?q=Go+Digital+437/8A+Gali+No+11+Shalimar+Park+Shahdara+Delhi+110032"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-lg font-semibold text-white hover:text-[#79C267] transition-colors"
-                    >
-                      437/8A, Gali No 11, near Shalimar Park,<br/>Shahdara, Delhi 110032
-                    </a>
-                    <p className="text-sm text-gray-500 mt-1">Mon&ndash;Sat, 10 AM &ndash; 7 PM</p>
+                    <p className="text-sm text-gray-500 font-medium mb-1">Visit Studio</p>
+                    <p className="text-lg font-semibold text-white">437/8A, Gali No 11, near Shalimar Park,<br/>Shahdara, Delhi 110032</p>
                   </div>
                 </div>
               </div>
@@ -357,11 +338,6 @@ export default function ContactClient({ splineSlot }: { splineSlot: React.ReactN
                     <div className="space-y-2 group">
                       <label htmlFor="email" className="text-sm font-medium text-gray-400 group-focus-within:text-[#79C267] transition-colors">Email Address</label>
                       <input id="email" name="email" required type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#79C267] focus:bg-white/10 transition-all" placeholder="john@company.com" />
-                    </div>
-
-                    <div className="space-y-2 group">
-                      <label htmlFor="phone" className="text-sm font-medium text-gray-400 group-focus-within:text-[#79C267] transition-colors">Phone / WhatsApp <span className="text-gray-600">(optional)</span></label>
-                      <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#79C267] focus:bg-white/10 transition-all" placeholder="+91 98765 43210" />
                     </div>
 
                     <div className="space-y-2 group">
