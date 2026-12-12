@@ -24,22 +24,26 @@ const sora = Sora({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://godigitalagency.in",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.godigitalagency.in",
   ),
   title: {
-    default: "GoDigital | Performance & Brand Growth Agency",
+    default: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     template: "%s | GoDigital",
   },
   description:
-   "Digital ecosystems engineered for scale. GoDigital combines paid media, Shopify development, and brand strategy to drive real, measurable impact.",
+   "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
   keywords: [
     "digital marketing",
     "agency",
     "SEO",
     "Paid Media",
     "Go Digital",
-    "go-digitalagency",
-    "Go Digital: Home",
+    "GoDigital",
+    "digital marketing agency in Delhi",
+    "performance marketing agency Delhi",
+    "Meta ads agency",
+    "Shopify agency Delhi",
+    "D2C marketing agency",
     "web development",
     "Brand Positioning",
     "Go Digital Agency",
@@ -53,15 +57,15 @@ export const metadata: Metadata = {
   authors: [{ name: "GoDigital Agency" }],
   creator: "GoDigital",
   alternates: {
-    canonical: "https://godigitalagency.in",
+    canonical: "https://www.godigitalagency.in",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "GoDigital | Performance & Brand Growth Agency",
+    title: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
-      "Digital ecosystems engineered for scale. GoDigital combines paid media, Shopify development, and brand strategy to drive real, measurable impact.",
+      "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
     siteName: "GoDigital",
     images: [
       {
@@ -74,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GoDigital | Performance & Brand Growth Agency",
+    title: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
-      "Digital ecosystems engineered for scale. GoDigital combines paid media, Shopify development, and brand strategy to drive real, measurable impact.",
+      "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
     creator: "@godigital",
     images: ["/og-image.png"],
   },

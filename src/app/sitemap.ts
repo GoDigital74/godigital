@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { client } from '@/sanity/lib/client';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://godigitalagency.in'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.godigitalagency.in'
 
   // 1. Fetch dynamic routes AND their actual last updated timestamps
   // FIXED: Changed "insight" back to "post" to match your actual Sanity schema
