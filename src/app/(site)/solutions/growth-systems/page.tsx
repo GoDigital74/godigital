@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import GrowthSystemsClient from "./GrowthSystemsClient";
 
 export const metadata: Metadata = {
-  title: "Growth Systems",
-  description: "We build data-driven growth systems that acquire the right customers, improve conversions, and generate predictable, compounding growth.",
+  title: { absolute: "Performance Marketing Agency in Delhi | Meta & Google Ads | GoDigital" },
+  description: "Performance marketing agency in Delhi running Meta Ads, Google Ads, SEO and email/WhatsApp marketing for D2C and ecommerce brands, focused on ROAS and profit.",
   alternates: {
-    canonical: "https://godigitalagency.in/solutions/growth-systems",
+    canonical: "https://www.godigitalagency.in/solutions/growth-systems",
   },
   openGraph: {
     title: "Growth Systems | GoDigital",
-    description: "We build data-driven growth systems that acquire the right customers, improve conversions, and generate predictable, compounding growth.",
-    url: "https://godigitalagency.in/solutions/growth-systems",
+    description: "Performance marketing agency in Delhi running Meta Ads, Google Ads, SEO and email/WhatsApp marketing for D2C and ecommerce brands, focused on ROAS and profit.",
+    url: "https://www.godigitalagency.in/solutions/growth-systems",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Growth Systems | GoDigital",
-    description: "We build data-driven growth systems that acquire the right customers, improve conversions, and generate predictable, compounding growth.",
+    description: "Performance marketing agency in Delhi running Meta Ads, Google Ads, SEO and email/WhatsApp marketing for D2C and ecommerce brands, focused on ROAS and profit.",
     images: ["/og-image.png"],
   },
 };
