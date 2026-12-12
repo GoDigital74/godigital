@@ -19,6 +19,21 @@ export const postSchema = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "seoTitle",
+      title: "SEO Title",
+      type: "string",
+      description: "Optional. Shown in Google results (aim for 50-60 characters). Falls back to Title.",
+      validation: (Rule) => Rule.max(70),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "SEO Meta Description",
+      type: "text",
+      rows: 3,
+      description: "Optional. 140-160 characters shown under the title in Google.",
+      validation: (Rule) => Rule.max(170),
+    }),
+    defineField({
       name: "author",
       title: "Author",
       type: "string",
