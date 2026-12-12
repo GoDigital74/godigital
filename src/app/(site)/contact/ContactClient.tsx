@@ -276,7 +276,7 @@ export default function ContactClient({ splineSlot }: { splineSlot: React.ReactN
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 font-medium mb-1">Visit Studio</p>
-                    <p className="text-lg font-semibold text-white">123 Innovation Drive,<br/>Tech City, 400001</p>
+                    <p className="text-lg font-semibold text-white">437/8A, Gali No 11, near Shalimar Park,<br/>Shahdara, Delhi 110032</p>
                   </div>
                 </div>
               </div>

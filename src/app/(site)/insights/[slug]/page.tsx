@@ -1,6 +1,5 @@
 import { client } from "@/sanity/lib/client";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -19,6 +18,8 @@ export async function generateMetadata({
   const query = `
     *[_type == "post" && slug.current == $slug][0] {
       title,
+      seoTitle,
+      seoDescription,
       "excerpt": pt::text(body[0..1]) // Grabs plain text from the first paragraph
     }
   `;
@@ -29,25 +30,29 @@ export async function generateMetadata({
     return { title: { absolute: "Post Not Found | GoDigital" } };
   }
 
-  const description = post.excerpt || "Read the latest insights and strategies from GoDigital.";
+  const rawDescription =
+    post.seoDescription || post.excerpt || "Read the latest insights and strategies from GoDigital.";
+  const description =
+    rawDescription.length > 160 ? rawDescription.slice(0, 157).trimEnd() + "..." : rawDescription;
+  const pageTitle = post.seoTitle || post.title;
 
   return {
-    title: { absolute: `${post.title} | GoDigital Insights` },
+    title: { absolute: `${pageTitle} | GoDigital` },
     description,
     alternates: {
-      canonical: `https://godigitalagency.in/insights/${resolvedParams.slug}`,
+      canonical: `https://www.godigitalagency.in/insights/${resolvedParams.slug}`,
     },
     openGraph: {
-      title: post.title,
+      title: pageTitle,
       description,
-      url: `https://godigitalagency.in/insights/${resolvedParams.slug}`,
+      url: `https://www.godigitalagency.in/insights/${resolvedParams.slug}`,
       type: "article",
       // Note: We don't need to specify 'images' here because your opengraph-image.tsx
       // file automatically handles it for this route!
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: pageTitle,
       description,
     },
   };
@@ -79,7 +84,8 @@ const ptComponents = {
     },
   },
   block: {
-    h1: ({ children }: any) => <h1 className="text-4xl md:text-5xl font-serif text-[#0A0A0A] mt-12 mb-6">{children}</h1>,
+    // Body "h1" blocks render as <h2> so each post keeps a single <h1> (its title).
+    h1: ({ children }: any) => <h2 className="text-4xl md:text-5xl font-serif text-[#0A0A0A] mt-12 mb-6">{children}</h2>,
     h2: ({ children }: any) => <h2 className="text-3xl font-serif text-[#0A0A0A] mt-10 mb-4">{children}</h2>,
     h3: ({ children }: any) => <h3 className="text-2xl font-bold text-[#0A0A0A] mt-8 mb-4">{children}</h3>,
     normal: ({ children }: any) => <p className="text-lg text-gray-700 leading-relaxed mb-6">{children}</p>,
@@ -116,6 +122,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       categories,
       publishedAt,
       "imageUrl": mainImage.asset->url,
+      "imageAlt": mainImage.alt,
+      seoDescription,
+      _updatedAt,
       body
     }
   `;
@@ -124,16 +133,33 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await client.fetch(query, { slug: resolvedParams.slug });
 
   if (!post) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <h1 className="text-3xl font-bold text-gray-800">Post not found.</h1>
-      </div>
-    );
+    notFound();
   }
+
+  const postUrl = `https://www.godigitalagency.in/insights/${resolvedParams.slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seoDescription || undefined,
+    image: post.imageUrl ? [post.imageUrl] : undefined,
+    datePublished: post.publishedAt,
+    dateModified: post._updatedAt || post.publishedAt,
+    author: { "@type": "Person", name: post.author || "Aman Agarwal" },
+    publisher: {
+      "@type": "Organization",
+      name: "GoDigital",
+      logo: { "@type": "ImageObject", url: "https://www.godigitalagency.in/icon.png" },
+    },
+    mainEntityOfPage: postUrl,
+  };
 
   return (
     <>
-      <Header />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <main className="min-h-screen bg-white pt-32 pb-24">
         
         {/* Back Button */}
@@ -170,7 +196,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="relative w-full rounded-3xl overflow-hidden shadow-xl border border-gray-100 flex justify-center bg-white">
               <Image 
                 src={post.imageUrl} 
-                alt={post.title} 
+                alt={post.imageAlt || post.title} 
                 // The Next.js trick for images with unknown/varying aspect ratios:
                 width={0}
                 height={0}
@@ -193,8 +219,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </article>
 
+
       </main>
-      <Footer />
     </>
   );
 }

@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import CommerceSystemsClient from "./CommerceSystemsClient";
 
 export const metadata: Metadata = {
-  title: "Commerce Systems",
-  description: "End-to-end commerce solutions designed to scale your brand, optimize conversions, and maximize revenue.",
+  title: { absolute: "Shopify Development & Ecommerce Agency in Delhi | GoDigital" },
+  description: "Shopify store development, migration and speed optimisation plus Amazon marketplace growth for D2C brands. Ecommerce agency in Delhi focused on conversions.",
   alternates: {
-    canonical: "https://godigitalagency.in/solutions/commerce-systems",
+    canonical: "https://www.godigitalagency.in/solutions/commerce-systems",
   },
   openGraph: {
     title: "Commerce Systems | GoDigital",
-    description: "End-to-end commerce solutions designed to scale your brand, optimize conversions, and maximize revenue.",
-    url: "https://godigitalagency.in/solutions/commerce-systems",
+    description: "Shopify store development, migration and speed optimisation plus Amazon marketplace growth for D2C brands. Ecommerce agency in Delhi focused on conversions.",
+    url: "https://www.godigitalagency.in/solutions/commerce-systems",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Commerce Systems | GoDigital",
-    description: "End-to-end commerce solutions designed to scale your brand, optimize conversions, and maximize revenue.",
+    description: "Shopify store development, migration and speed optimisation plus Amazon marketplace growth for D2C brands. Ecommerce agency in Delhi focused on conversions.",
     images: ["/og-image.png"],
   },
 };

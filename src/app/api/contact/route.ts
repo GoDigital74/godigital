@@ -259,6 +259,7 @@ export async function POST(request: Request) {
       firstName = "",
       lastName = "",
       email = "",
+      phone = "",
       message = "",
       website = "", // honeypot — must stay empty
       company = "", // second honeypot name, kept for older cached bundles
@@ -305,13 +306,15 @@ export async function POST(request: Request) {
     const ln = clean(lastName);
     const em = clean(email);
     const msg = clean(message);
+    const ph = clean(phone).slice(0, 20);
 
     if (!fn || !ln || !em || !msg) return reject();
     if (fn.length > 60 || ln.length > 60 || em.length > 120 || msg.length > 5000)
       return reject();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) return reject();
     // Header-injection guard.
-    if (/[\r\n]/.test(fn + ln + em)) return reject();
+    if (/[\r\n]/.test(fn + ln + em + ph)) return reject();
+    if (ph && !/^[+\d\s()-]{7,20}$/.test(ph)) return reject();
 
     /* --- Heuristics --- */
     const { score, reasons } = scoreSubmission(fn, ln, em, msg);
@@ -371,6 +374,7 @@ export async function POST(request: Request) {
         <h2>New Contact Request</h2>
         <p><strong>Name:</strong> ${esc(fn)} ${esc(ln)}</p>
         <p><strong>Email:</strong> ${esc(em)}</p>
+        <p><strong>Phone / WhatsApp:</strong> ${ph ? esc(ph) : "&mdash;"}</p>
         <p><strong>Message:</strong><br/>${esc(msg).replace(/\n/g, "<br/>")}</p>
         <hr/>
         <p style="color:#888;font-size:12px">

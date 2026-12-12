@@ -26,7 +26,7 @@ export async function generateMetadata({
   const title = `${project.brand} | GoDigital Case Study`;
   const description =
     project.desc || "Explore this GoDigital case study and the growth systems behind it.";
-  const url = `https://godigitalagency.in/work/${id}`;
+  const url = `https://www.godigitalagency.in/work/${id}`;
   const images = project.imageUrl ? [project.imageUrl] : ["/og-image.png"];
 
   return {
