@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Careers | Join GoDigital",
     description: "Build your career. Build what matters. Join a young, fast-moving team working on real brands and real growth.",
-    url: "https://godigitalagency.in/careers",
+    url: "https://www.godigitalagency.in/careers",
     images: ["/og-image.png"],
   },
   twitter: {
