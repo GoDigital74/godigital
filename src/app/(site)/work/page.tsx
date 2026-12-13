@@ -3,21 +3,21 @@ import WorkClient from "./WorkClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Work & Case Studies",
-  description: "Explore our portfolio of systems that create real impact across platforms and industries. One purpose - growth.",
+  title: "D2C & Shopify Case Studies: Brands We Have Grown",
+  description: "Real results from 350+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by GoDigital, Delhi.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
-    title: "Our Work & Case Studies | GoDigital",
-    description: "Explore our portfolio of systems that create real impact across platforms and industries. One purpose - growth.",
+    title: "D2C & Shopify Case Studies: Brands We Have Grown | GoDigital",
+    description: "Real results from 350+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by GoDigital, Delhi.",
     url: "https://www.godigitalagency.in/work",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Our Work & Case Studies | GoDigital",
-    description: "Explore our portfolio of systems that create real impact across platforms and industries. One purpose - growth.",
+    title: "D2C & Shopify Case Studies: Brands We Have Grown | GoDigital",
+    description: "Real results from 350+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by GoDigital, Delhi.",
     images: ["/og-image.png"],
   },
 };

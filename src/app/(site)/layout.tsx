@@ -26,7 +26,7 @@ export default function SiteLayout({
       postalCode: "110032",
       addressCountry: "IN",
     },
-    areaServed: ["Delhi NCR", "India"],
+    areaServed: ["Delhi NCR", "India", "United States", "United Kingdom", "United Arab Emirates", "Australia"],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -39,6 +39,7 @@ export default function SiteLayout({
     sameAs: [
       "https://www.linkedin.com/in/aman-agarwal17/",
       "https://www.instagram.com/go_digital_agency.in/",
+      "https://in.linkedin.com/company/godigitalagencyin",
     ],
     knowsAbout: [
       "Digital Marketing",
@@ -48,6 +49,9 @@ export default function SiteLayout({
       "Shopify Development",
       "SEO",
       "Amazon Marketing",
+      "Shopify Plus",
+      "D2C Brand Growth",
+      "Social Media Marketing",
     ],
     priceRange: "₹₹",
   };
