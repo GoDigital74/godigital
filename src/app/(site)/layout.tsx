@@ -39,7 +39,7 @@ export default function SiteLayout({
     sameAs: [
       "https://www.linkedin.com/in/aman-agarwal17/",
       "https://www.instagram.com/go_digital_agency.in/",
-      "https://in.linkedin.com/company/godigitalagencyin",
+      "https://www.linkedin.com/company/go-digital-agencyy/",
     ],
     knowsAbout: [
       "Digital Marketing",
