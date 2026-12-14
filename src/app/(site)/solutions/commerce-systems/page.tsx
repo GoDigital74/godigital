@@ -8,19 +8,43 @@ export const metadata: Metadata = {
     canonical: "https://www.godigitalagency.in/solutions/commerce-systems",
   },
   openGraph: {
-    title: "Commerce Systems | GoDigital",
+    title: "Shopify Development Agency for D2C Brands | GoDigital",
     description: "Shopify store development, migration and speed optimisation plus Amazon marketplace growth for D2C brands. Ecommerce agency in Delhi focused on conversions.",
     url: "https://www.godigitalagency.in/solutions/commerce-systems",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commerce Systems | GoDigital",
+    title: "Shopify Development Agency for D2C Brands | GoDigital",
     description: "Shopify store development, migration and speed optimisation plus Amazon marketplace growth for D2C brands. Ecommerce agency in Delhi focused on conversions.",
     images: ["/og-image.png"],
   },
 };
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Shopify Development & Ecommerce for D2C Brands",
+  serviceType: "Shopify store development, migration, speed optimization and marketplace growth",
+  url: "https://www.godigitalagency.in/solutions/commerce-systems",
+  description:
+    "Shopify store building, migration and speed optimization, plus Amazon marketplace growth, for D2C and ecommerce brands, focused on conversions.",
+  provider: {
+    "@type": "Organization",
+    name: "GoDigital",
+    url: "https://www.godigitalagency.in",
+  },
+  areaServed: ["India", "United States", "United Kingdom", "United Arab Emirates", "Australia"],
+};
+
 export default function CommerceSystemsPage() {
-  return <CommerceSystemsClient />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <CommerceSystemsClient />
+    </>
+  );
 }
