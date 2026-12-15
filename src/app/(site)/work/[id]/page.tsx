@@ -5,6 +5,20 @@ import type { Metadata } from "next";
 
 export const revalidate = 60;
 
+const SITE = "https://www.godigitalagency.in";
+
+// SEO: keyword-rich title that stays readable in Google (about 60 characters)
+function buildTitle(brand: string, desc?: string) {
+  const withDesc = desc ? `${brand} Case Study: ${desc}` : "";
+  if (withDesc && withDesc.length <= 62) return `${withDesc} | GoDigital`;
+  return `${brand} Case Study: Strategy & Results | GoDigital`;
+}
+
+function buildDescription(brand: string, desc?: string) {
+  const what = desc ? desc.charAt(0).toLowerCase() + desc.slice(1) : "growth marketing";
+  return `How GoDigital, a Delhi digital marketing & Shopify agency, delivered ${what} for ${brand}. See the strategy, execution and results, then book a free growth call.`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,10 +37,9 @@ export async function generateMetadata({
     return { title: { absolute: "Case Study Not Found | GoDigital" } };
   }
 
-  const title = `${project.brand} | GoDigital Case Study`;
-  const description =
-    project.desc || "Explore this GoDigital case study and the growth systems behind it.";
-  const url = `https://www.godigitalagency.in/work/${id}`;
+  const title = buildTitle(project.brand, project.desc);
+  const description = buildDescription(project.brand, project.desc);
+  const url = `${SITE}/work/${id}`;
   const images = project.imageUrl ? [project.imageUrl] : ["/og-image.png"];
 
   return {
@@ -58,16 +71,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const query = `*[_type == "project" && slug.current == $id][0]{
     ...,
     "bannerImage": bannerImage.asset->url,
-    
-    "videoUrl": video, 
-    
+
+    "videoUrl": video,
+
     "images": images[]{
       title,
       desc,
       "url": image.asset->url
     }
   }`;
-  
+
   const project = await client.fetch(query, { id });
 
   // 3. If Sanity doesn't have the data, throw a clean 404
@@ -75,6 +88,43 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     notFound();
   }
 
+  // SEO only (no visual change): case study + breadcrumb structured data
+  const url = `${SITE}/work/${id}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#casestudy`,
+        name: `${project.brand} Case Study`,
+        headline: buildTitle(project.brand, project.desc).replace(" | GoDigital", ""),
+        description: buildDescription(project.brand, project.desc),
+        url,
+        genre: "Case study",
+        about: project.desc || "Digital marketing case study",
+        ...(project.bannerImage ? { image: project.bannerImage } : {}),
+        author: { "@type": "Organization", name: "GoDigital", url: SITE },
+        publisher: { "@type": "Organization", name: "GoDigital", url: SITE },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+          { "@type": "ListItem", position: 2, name: "Our Work", item: `${SITE}/work` },
+          { "@type": "ListItem", position: 3, name: `${project.brand} Case Study`, item: url },
+        ],
+      },
+    ],
+  };
+
   // 4. Render the purely dynamic template
-  return <ProjectTemplate project={project} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <ProjectTemplate project={project} />
+    </>
+  );
 }
