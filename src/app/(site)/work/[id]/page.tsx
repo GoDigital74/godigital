@@ -15,7 +15,7 @@ function buildTitle(brand: string, desc?: string) {
 }
 
 function buildDescription(brand: string, desc?: string) {
-  const what = desc ? desc.charAt(0).toLowerCase() + desc.slice(1) : "growth marketing";
+  const what = desc ? desc.toLowerCase() : "growth marketing";
   return `How GoDigital, a Delhi digital marketing & Shopify agency, delivered ${what} for ${brand}. See the strategy, execution and results, then book a free growth call.`;
 }
 
