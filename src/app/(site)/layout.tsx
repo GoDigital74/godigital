@@ -55,12 +55,13 @@ export default function SiteLayout({
     ],
     priceRange: "₹₹",
   };
+  const websiteLd = { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.godigitalagency.in/#website", name: "Go Digital", alternateName: ["GoDigital", "Go Digital Agency", "godigitalagency.in"], url: "https://www.godigitalagency.in", inLanguage: "en", publisher: { "@id": "https://www.godigitalagency.in/#business" } };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, websiteLd]) }}
       />
       <Header />
       <SmoothScroll>
