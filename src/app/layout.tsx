@@ -25,7 +25,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.godigitalagency.in"),
   title: {
-    default: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
+    default: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     template: "%s | GoDigital",
   },
   description:
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
+    title: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
       "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
-    siteName: "GoDigital",
+    siteName: "Go Digital",
     images: [
       {
         url: "/og-image.png",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GoDigital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
+    title: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
       "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
     creator: "@godigital",
