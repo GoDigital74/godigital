@@ -26,10 +26,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.godigitalagency.in"),
   title: {
     default: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
-    template: "%s | GoDigital",
+    template: "%s | Go Digital",
   },
   description:
-   "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
+    "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
   keywords: [
     "digital marketing",
     "agency",
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     "Email & WhatsApp Marketing",
   ],
 
-  authors: [{ name: "GoDigital Agency" }],
-  creator: "GoDigital",
+  authors: [{ name: "Go Digital" }],
+  creator: "Go Digital",
   alternates: {
     canonical: "https://www.godigitalagency.in",
   },
@@ -63,14 +63,14 @@ export const metadata: Metadata = {
     url: "/",
     title: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
-      "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
+      "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
     siteName: "Go Digital",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "GoDigital Agency",
+        alt: "Go Digital – digital marketing agency",
       },
     ],
   },
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
-      "GoDigital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
+      "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
     creator: "@godigital",
     images: ["/og-image.png"],
   },
