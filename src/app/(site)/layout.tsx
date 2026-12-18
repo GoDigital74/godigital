@@ -9,15 +9,16 @@ export default function SiteLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": "https://www.godigitalagency.in/#business",
-    name: "GoDigital",
-    alternateName: ["Go Digital", "Go Digital Agency", "GoDigital Agency"],
+    name: "Go Digital",
+    alternateName: ["GoDigital", "Go Digital Agency", "GoDigital Agency", "godigitalagency.in"],
     description:
-      "GoDigital is a performance and digital marketing agency in Delhi helping D2C, ecommerce and retail brands grow with Meta Ads, Google Ads, Shopify development and SEO.",
+      "Go Digital is a performance and digital marketing agency in Delhi helping D2C, ecommerce and retail brands grow with Meta Ads, Google Ads, Shopify development and SEO.",
     image: "https://www.godigitalagency.in/og-image.png",
     logo: "https://www.godigitalagency.in/icon.png",
     url: "https://www.godigitalagency.in",
     telephone: "+91-8076625588",
     email: "godigital74@gmail.com",
+    foundingDate: "2024-04",
     address: {
       "@type": "PostalAddress",
       streetAddress: "437/8A, Gali No 11, near Shalimar Park, East Rohtas Nagar, Shahdara",
@@ -35,7 +36,12 @@ export default function SiteLayout({
         closes: "19:00",
       },
     ],
-    founder: { "@type": "Person", name: "Aman Agarwal" },
+    founder: {
+      "@type": "Person",
+      "@id": "https://www.godigitalagency.in/about#aman-agarwal",
+      name: "Aman Agarwal",
+      sameAs: ["https://www.linkedin.com/in/aman-agarwal17/"],
+    },
     sameAs: [
       "https://www.linkedin.com/in/aman-agarwal17/",
       "https://www.instagram.com/go_digital_agency.in/",
