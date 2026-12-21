@@ -27,17 +27,17 @@ export async function generateMetadata({
   const post = await client.fetch(query, { slug: resolvedParams.slug });
 
   if (!post) {
-    return { title: { absolute: "Post Not Found | GoDigital" } };
+    return { title: { absolute: "Post Not Found | Go Digital" } };
   }
 
   const rawDescription =
-    post.seoDescription || post.excerpt || "Read the latest insights and strategies from GoDigital.";
+    post.seoDescription || post.excerpt || "Read the latest D2C, Shopify and Meta Ads insights and strategies from Go Digital.";
   const description =
     rawDescription.length > 160 ? rawDescription.slice(0, 157).trimEnd() + "..." : rawDescription;
   const pageTitle = post.seoTitle || post.title;
 
   return {
-    title: { absolute: `${pageTitle} | GoDigital` },
+    title: { absolute: `${pageTitle} | Go Digital` },
     description,
     alternates: {
       canonical: `https://www.godigitalagency.in/insights/${resolvedParams.slug}`,
@@ -145,13 +145,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     image: post.imageUrl ? [post.imageUrl] : undefined,
     datePublished: post.publishedAt,
     dateModified: post._updatedAt || post.publishedAt,
-    author: { "@type": "Person", name: post.author || "Aman Agarwal" },
+    author:
+      !post.author || post.author === "Aman Agarwal"
+        ? { "@type": "Person", "@id": "https://www.godigitalagency.in/about#aman-agarwal", name: "Aman Agarwal", url: "https://www.godigitalagency.in/about" }
+        : { "@type": "Person", name: post.author },
     publisher: {
       "@type": "Organization",
-      name: "GoDigital",
+      "@id": "https://www.godigitalagency.in/#business",
+      name: "Go Digital",
       logo: { "@type": "ImageObject", url: "https://www.godigitalagency.in/icon.png" },
     },
+    isPartOf: { "@id": "https://www.godigitalagency.in/#website" },
     mainEntityOfPage: postUrl,
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.godigitalagency.in/" },
+      { "@type": "ListItem", position: 2, name: "Insights", item: "https://www.godigitalagency.in/insights" },
+      { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+    ],
   };
 
   return (
@@ -159,6 +173,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <main className="min-h-screen bg-white pt-32 pb-24">
         
