@@ -85,15 +85,15 @@ const ptComponents = {
   },
   block: {
     // Body "h1" blocks render as <h2> so each post keeps a single <h1> (its title).
-    h1: ({ children }: any) => <h2 className="text-4xl md:text-5xl font-serif text-[#0A0A0A] mt-12 mb-6">{children}</h2>,
-    h2: ({ children }: any) => <h2 className="text-3xl font-serif text-[#0A0A0A] mt-10 mb-4">{children}</h2>,
-    h3: ({ children }: any) => <h3 className="text-2xl font-bold text-[#0A0A0A] mt-8 mb-4">{children}</h3>,
+    h1: ({ children, value }: any) => <h2 id={value?._key ? `s-${value._key}` : undefined} className="scroll-mt-28 text-3xl md:text-4xl font-bold tracking-tight text-[#0A0A0A] mt-14 mb-5">{children}</h2>,
+    h2: ({ children, value }: any) => <h2 id={value?._key ? `s-${value._key}` : undefined} className="scroll-mt-28 text-2xl md:text-3xl font-bold tracking-tight text-[#0A0A0A] mt-14 mb-5">{children}</h2>,
+    h3: ({ children }: any) => <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-[#0A0A0A] mt-10 mb-3">{children}</h3>,
     normal: ({ children }: any) => <p className="text-lg text-gray-700 leading-relaxed mb-6">{children}</p>,
     blockquote: ({ children }: any) => <blockquote className="border-l-4 border-[#6495ED] pl-6 italic text-xl text-gray-600 my-8">{children}</blockquote>,
   },
   list: {
-    bullet: ({ children }: any) => <ul className="list-disc pl-6 mb-8 text-lg text-gray-700 space-y-2">{children}</ul>,
-    number: ({ children }: any) => <ol className="list-decimal pl-6 mb-8 text-lg text-gray-700 space-y-2">{children}</ol>,
+    bullet: ({ children }: any) => <ul className="list-disc pl-6 mb-8 text-lg text-gray-700 space-y-3 marker:text-[#6495ED]">{children}</ul>,
+    number: ({ children }: any) => <ol className="list-decimal pl-6 mb-8 text-lg text-gray-700 space-y-3 marker:text-[#6495ED] marker:font-semibold">{children}</ol>,
   },
   marks: {
     strong: ({ children }: any) => <strong className="font-bold text-[#0A0A0A]">{children}</strong>,
@@ -135,6 +135,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) {
     notFound();
   }
+
+  // Table of contents from the post's H2 headings
+  const toc: { id: string; text: string }[] = (post.body || [])
+    .filter((b: any) => b?._type === "block" && (b.style === "h2" || b.style === "h1") && b._key)
+    .map((b: any) => ({ id: `s-${b._key}`, text: (b.children || []).map((c: any) => c.text).join("") }))
+    .filter((t: { text: string }) => t.text.trim().length > 0);
+
+  // Latest other posts for the "Keep reading" section
+  const related: { title: string; slug: string; imageUrl?: string; category?: string; readTime?: string }[] =
+    await client.fetch(
+      `*[_type == "post" && defined(slug.current) && slug.current != $slug] | order(publishedAt desc)[0...3] {
+        title, "slug": slug.current, "imageUrl": mainImage.asset->url, "category": categories[0], readTime
+      }`,
+      { slug: resolvedParams.slug }
+    );
 
   const postUrl = `https://www.godigitalagency.in/insights/${resolvedParams.slug}`;
   const articleJsonLd = {
@@ -194,10 +209,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span className="text-gray-300">•</span>
             <span className="text-gray-500">{post.readTime || "5 min read"}</span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#0A0A0A] leading-[1.1] mb-8">
+          <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#0A0A0A] leading-[1.1] mb-8">
             {post.title}
           </h1>
           <div className="flex items-center gap-4 border-t border-gray-100 pt-6">
+            <div className="w-11 h-11 shrink-0 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-sm font-bold">GD</div>
             <div>
               <p className="text-sm font-bold text-[#0A0A0A]">{post.author || "GoDigital Team"}</p>
               <p className="text-xs font-medium text-gray-500 mt-1">
@@ -226,9 +242,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         )}
 
+        {/* Table of Contents */}
+        {toc.length > 2 && (
+          <nav aria-label="Table of contents" className="mx-auto max-w-3xl px-6 mb-14">
+            <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6 md:p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#6495ED] mb-4">In this article</p>
+              <ol className="list-decimal pl-5 space-y-2 marker:text-gray-400">
+                {toc.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`} className="text-[15px] text-gray-700 hover:text-[#6495ED] transition-colors">{t.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </nav>
+        )}
+
         {/* Article Body Content */}
         <article className="mx-auto max-w-3xl px-6">
-          <div className="prose prose-lg prose-headings:font-serif prose-a:text-[#6495ED] hover:prose-a:text-blue-700 max-w-none">
+          <div className="prose prose-lg prose-headings:font-sans prose-a:text-[#6495ED] hover:prose-a:text-blue-700 max-w-none">
             {post.body ? (
               <PortableText value={post.body} components={ptComponents} />
             ) : (
@@ -237,6 +269,45 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </article>
 
+        {/* Call to action */}
+        <section className="mx-auto max-w-3xl px-6 mt-16">
+          <div className="rounded-3xl bg-[#0A0A0A] text-white p-8 md:p-12">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#6495ED] mb-4">Free growth audit</p>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight mb-4">Want this done for your brand?</h2>
+            <p className="text-gray-300 text-lg leading-relaxed mb-8">
+              Book a free 30-minute call. We&apos;ll review your store, ads and funnel and give you a clear list of what to fix first. 350+ brands, including Raymond, have grown with Go Digital.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="https://calendly.com/godigital74/30min" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#6495ED] px-6 py-3 font-semibold text-white hover:bg-[#5080d8] transition-colors">
+                Book a free audit call
+              </a>
+              <Link href="/contact" className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors">
+                Contact us
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Keep reading */}
+        {related?.length > 0 && (
+          <section className="mx-auto max-w-5xl px-6 mt-20">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0A0A0A] mb-8">Keep reading</h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {related.map((r) => (
+                <Link key={r.slug} href={`/insights/${r.slug}`} className="group rounded-2xl overflow-hidden border border-gray-100 bg-white hover:shadow-lg transition-shadow">
+                  {r.imageUrl && (
+                    <Image src={r.imageUrl} alt={r.title} width={600} height={338} className="w-full aspect-[16/9] object-cover" />
+                  )}
+                  <div className="p-5">
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#6495ED] mb-2">{r.category || "Insight"}</p>
+                    <p className="font-semibold text-[#0A0A0A] leading-snug group-hover:text-[#6495ED] transition-colors">{r.title}</p>
+                    {r.readTime && <p className="text-xs text-gray-500 mt-3">{r.readTime}</p>}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
       </main>
     </>
