@@ -247,13 +247,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <nav aria-label="Table of contents" className="mx-auto max-w-3xl px-6 mb-14">
             <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6 md:p-8">
               <p className="text-xs font-bold uppercase tracking-widest text-[#6495ED] mb-4">In this article</p>
-              <ol className="list-decimal pl-5 space-y-2 marker:text-gray-400">
+              <ul className="space-y-2.5">
                 {toc.map((t) => (
-                  <li key={t.id}>
-                    <a href={`#${t.id}`} className="text-[15px] text-gray-700 hover:text-[#6495ED] transition-colors">{t.text}</a>
+                  <li key={t.id} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-[#6495ED]" />
+                    <a href={`#${t.id}`} className="text-[15px] leading-relaxed text-gray-700 hover:text-[#6495ED] transition-colors">{t.text}</a>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
           </nav>
         )}
