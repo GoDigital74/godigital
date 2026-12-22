@@ -140,6 +140,12 @@ export default function ContactClient({ splineSlot }: { splineSlot: React.ReactN
       }
 
       setIsSuccess(true);
+      // Analytics: tell GTM/GA4 a lead form was submitted successfully (no UI change)
+      if (typeof window !== "undefined") {
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event: "generate_lead", form_name: "contact_form" });
+      }
     } catch (error: unknown) {
       console.error(error);
       setErrorMessage(
