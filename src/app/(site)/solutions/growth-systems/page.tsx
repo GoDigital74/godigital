@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
+// Services listed on the page (used for the OfferCatalog schema)
 const growthServices = [
   "Paid Media (Meta Ads & Google Ads)",
   "SEO & Organic Growth",
