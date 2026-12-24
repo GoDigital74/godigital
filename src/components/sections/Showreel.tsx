@@ -149,7 +149,7 @@ export function Showreel({ children }: { children?: ReactNode }) {
     <div className="relative">
       {/* Content that gets covered (the hero) */}
       <div className="relative z-0 overflow-hidden lg:sticky lg:top-0">
-        <div ref={backRef} className="origin-top will-change-transform">
+        <div ref={backRef} className="origin-top will-change-transform max-lg:[&>section]:min-h-0 max-lg:[&>section]:pb-14 max-lg:[&>section]:pt-36">
           {children}
         </div>
       </div>
@@ -158,7 +158,7 @@ export function Showreel({ children }: { children?: ReactNode }) {
       <section
         ref={sectionRef}
         aria-label="Go Digital 2026 showreel"
-        className="relative z-10 bg-white lg:h-[112vh] lg:bg-transparent"
+        className="relative z-10 -mb-12 bg-white md:-mb-16 lg:mb-0 lg:h-[112vh] lg:bg-transparent"
       >
         <div className="w-full lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
           <div
