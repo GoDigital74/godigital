@@ -68,8 +68,9 @@ export default async function HomePage() {
       <div className="relative z-10 bg-[#f8fafc]">
         {/* <Header /> */}
         <main>
-          <Hero />
-          <Showreel />
+          <Showreel>
+            <Hero />
+          </Showreel>
           <FeaturedWork projects={featuredProjects} /> 
           <GlobalPresence />
           <LogoWall /> 
