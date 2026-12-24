@@ -9,6 +9,7 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { GlobalPresence } from "@/components/sections/GlobalPresence";
 import { AllLogos } from "@/components/sections/AllLogos";
+import { Showreel } from "@/components/sections/Showreel";
 
 // 1. IMPORT YOUR SANITY CLIENT
 import { client } from "@/sanity/lib/client";
@@ -68,6 +69,7 @@ export default async function HomePage() {
         {/* <Header /> */}
         <main>
           <Hero />
+          <Showreel />
           <FeaturedWork projects={featuredProjects} /> 
           <GlobalPresence />
           <LogoWall /> 
