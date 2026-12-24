@@ -37,26 +37,39 @@ export function Showreel({ children }: { children?: ReactNode }) {
       },
       (ctx) => {
         const { desktop, reduce } = ctx.conditions as { desktop: boolean; reduce: boolean };
+        gsap.set([card, video, back], { clearProps: "all" });
         if (reduce) return;
 
-        const startClip = desktop
-          ? "inset(22% 24% 22% 24% round 28px)"
-          : "inset(14% 12% 14% 12% round 18px)";
-
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        tl.fromTo(card, { clipPath: startClip }, { clipPath: "inset(0% 0% 0% 0% round 0px)" }, 0)
-          .fromTo(video, { scale: 1.35 }, { scale: 1 }, 0)
-          .fromTo(back, { scale: 1, opacity: 1, yPercent: 0 }, { scale: 0.86, opacity: 0.25, yPercent: -6 }, 0);
+        if (desktop) {
+          // Hero stays pinned; video rises over it and zooms open to full screen
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+          tl.fromTo(card, { clipPath: "inset(22% 24% 22% 24% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)" }, 0)
+            .fromTo(video, { scale: 1.35 }, { scale: 1 }, 0)
+            .fromTo(back, { scale: 1, opacity: 1, yPercent: 0 }, { scale: 0.86, opacity: 0.25, yPercent: -6 }, 0);
+        } else {
+          // Mobile: no pinning — the video zooms open as it scrolls into view
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: card,
+              start: "top bottom",
+              end: "center center",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+          tl.fromTo(card, { clipPath: "inset(8% 10% 8% 10% round 18px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)" }, 0)
+            .fromTo(video, { scale: 1.3 }, { scale: 1 }, 0);
+        }
       },
     );
 
@@ -135,7 +148,7 @@ export function Showreel({ children }: { children?: ReactNode }) {
   return (
     <div className="relative">
       {/* Content that gets covered (the hero) */}
-      <div className="sticky top-0 z-0 overflow-hidden">
+      <div className="relative z-0 overflow-hidden lg:sticky lg:top-0">
         <div ref={backRef} className="origin-top will-change-transform">
           {children}
         </div>
@@ -145,9 +158,9 @@ export function Showreel({ children }: { children?: ReactNode }) {
       <section
         ref={sectionRef}
         aria-label="Go Digital 2026 showreel"
-        className="relative z-10 h-[170vh] lg:h-[230vh]"
+        className="relative z-10 bg-white lg:h-[112vh] lg:bg-transparent"
       >
-        <div className="sticky top-0 flex h-[100svh] w-full items-center">
+        <div className="w-full lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
           <div
             ref={cardRef}
             className="relative aspect-video w-full overflow-hidden bg-black will-change-[clip-path] lg:aspect-auto lg:h-full"
