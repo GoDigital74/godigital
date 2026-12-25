@@ -266,7 +266,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="text-xs font-bold uppercase tracking-widest text-[#6495ED] mb-4">Free growth audit</p>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight mb-4">Want this done for your brand?</h2>
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
-              Book a free 30-minute call. We&apos;ll review your store, ads and funnel and give you a clear list of what to fix first. 350+ brands, including Raymond, have grown with Go Digital.
+              Book a free 30-minute call. We&apos;ll review your store, ads and funnel and give you a clear list of what to fix first. 55+ brands, including Raymond, have grown with Go Digital.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href="https://calendly.com/godigital74/30min" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#6495ED] px-6 py-3 font-semibold text-white hover:bg-[#5080d8] transition-colors">
