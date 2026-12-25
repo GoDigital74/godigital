@@ -62,6 +62,10 @@ const byCategory: Record<string, Industry> = {
   "Fashion & Lifestyle": "fashion",
   "Manufacturing & Packaging": "packaging",
   Automotive: "auto",
+  "Health & Wellness": "wellness",
+  "Home & Decor": "home",
+  "Sports & Leisure": "sports",
+  Software: "software",
 };
 
 const byWord: [Service, RegExp][] = [

@@ -825,6 +825,152 @@ function Aruha() {
 }
 
 
+function Lure() {
+  const [p, set] = useState({ u: 0.5, v: 0.42 });
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#0d0604] text-[#F6E3CE]" onPointerMove={(e) => { const q = at(e); setOn(true); set({ u: q.u, v: q.v }); }}>
+      <Img n="t-lure-1.webp" className="absolute inset-0 h-full w-full object-cover object-[52%_100%] brightness-[.2] saturate-[.6]" />
+      <div className="absolute inset-0" style={{ ["--lx" as string]: `${p.u * 100}%`, ["--ly" as string]: `${p.v * 100}%`, WebkitMaskImage: "radial-gradient(ellipse 34cqw 46cqh at var(--lx) calc(var(--ly) + 14cqh), #000 25%, transparent)", maskImage: "radial-gradient(ellipse 34cqw 46cqh at var(--lx) calc(var(--ly) + 14cqh), #000 25%, transparent)" }}>
+        <Img n="t-lure-1.webp" className="absolute inset-0 h-full w-full object-cover object-[52%_100%] brightness-110" />
+      </div>
+      <p className="f-serif absolute inset-x-6 top-6 text-[min(12.5cqw,13cqh)] leading-[0.98]">Art needs<br />the right light.</p>
+      <Hint off={on}>Move the light</Hint>
+    </div>
+  );
+}
+
+const ROOMS = ["Bohemian", "Minimal", "Traditional", "Modern"];
+function Carpet() {
+  const [i, set] = useState(0);
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#3a1a12] text-white" onPointerMove={(e) => { setOn(true); set(Math.max(0, Math.min(3, Math.floor(at(e).u * 4)))); }}>
+      {ROOMS.map((r, n) => <Img key={r} n={`t-room-${n + 1}.webp`} className={`absolute inset-0 h-full w-full object-cover object-bottom transition-[clip-path] duration-700 ease-[cubic-bezier(.6,0,.2,1)] ${n <= i ? "[clip-path:inset(0)]" : "[clip-path:inset(0_0_0_100%)]"}`} />)}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/25 via-40% to-transparent" />
+      <p className="f-young absolute inset-x-6 top-6 text-[min(12cqw,13cqh)] leading-[1]">Start with<br />the room.</p>
+      <p className="absolute right-6 top-[calc(24px+min(26cqw,29cqh))] rounded-full bg-white px-4 py-2 text-lg font-bold leading-none text-black">{ROOMS[i]}</p>
+      <Hint off={on}>Slide through the rooms</Hint>
+    </div>
+  );
+}
+
+function Starveda() {
+  const [o, set] = useState(false);
+  const [top, setTop] = useState(1);
+  return (
+    <div className="@container absolute inset-0 select-none overflow-hidden bg-[#E9DDF6] text-[#2A1460]" onPointerEnter={(e) => e.pointerType === "mouse" && set(true)} onPointerLeave={(e) => e.pointerType === "mouse" && set(false)} onClick={(e) => byFinger(e) && set((q) => !q)}>
+      <p className="f-anton absolute inset-x-6 top-6 text-[min(13.5cqw,14cqh)] uppercase leading-[1]">Shop by need,<br />not by name</p>
+      {[1, 2, 3].map((n) => (
+        <span
+          key={n}
+          onPointerEnter={() => setTop(n - 1)}
+          className="absolute bottom-[-4%] left-1/2 block h-[62%] origin-bottom overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(42,20,96,.35)] transition-transform duration-500 ease-[cubic-bezier(.2,.9,.3,1.2)] [aspect-ratio:478/670]"
+          style={{ zIndex: top === n - 1 ? 5 : n, transform: `translateX(-50%) translateX(${(n - 2) * (o ? 24 : 5)}cqw) translateY(${top === n - 1 && o ? -5 : 0}%) rotate(${(n - 2) * (o ? 9 : 4)}deg)` }}
+        >
+          <Img n={`starveda-${n}.webp`} className="h-full w-full object-cover" />
+        </span>
+      ))}
+      <Hint dark off={o}>Spread the shelf</Hint>
+    </div>
+  );
+}
+
+const LABEL = [["Fish oil", "2000 mg"], ["EPA", "720 mg"], ["DHA", "480 mg"], ["Peppermint oil", "10 mg"], ["Vitamin E", "10 mg"]];
+function Nutri() {
+  const [o, set] = useState(false);
+  return (
+    <div className="@container absolute inset-0 cursor-pointer select-none overflow-hidden bg-[#16382C] text-[#EFF5E4]" onPointerEnter={(e) => e.pointerType === "mouse" && set(true)} onPointerLeave={(e) => e.pointerType === "mouse" && set(false)} onClick={(e) => byFinger(e) && set((q) => !q)}>
+      <p className="f-young absolute inset-x-6 top-6 z-10 text-[min(11.5cqw,12cqh)] leading-[1]">Read the label.<br />All of it.</p>
+      <Img n="t-omega.webp" className="absolute bottom-[3%] left-1/2 h-[66%] max-w-none transition-transform duration-700 ease-[cubic-bezier(.5,0,.2,1)] [mask-image:radial-gradient(ellipse_50%_54%,#000_72%,transparent)]" style={{ transform: o ? "translateX(-84%) scale(.9)" : "translateX(-50%)" }} />
+      <div className="absolute bottom-[96px] right-6 w-[46cqw]">
+        {LABEL.map(([a, b], i) => (
+          <p key={a} className="flex items-baseline justify-between gap-3 border-t border-white/35 py-[1.7cqh] text-[min(4cqw,20px)] leading-tight transition-[opacity,transform] duration-500" style={{ opacity: o ? 1 : 0, transform: o ? "none" : "translateX(40px)", transitionDelay: `${o ? 150 + i * 80 : 0}ms` }}>
+            <span>{a}</span><b className="whitespace-nowrap">{b}</b>
+          </p>
+        ))}
+      </div>
+      <Hint off={o}>Open the label</Hint>
+    </div>
+  );
+}
+
+function AuraTea() {
+  const [t, set] = useState(0.42);
+  const [on, setOn] = useState(false);
+  const m = Math.round(t * 5);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#1F3B2C] text-white" onPointerMove={(e) => { setOn(true); set(Math.max(0, Math.min(1, at(e).u * 1.1 - 0.05))); }}>
+      <Img n="t-tea.webp" className="absolute inset-0 h-full w-full object-cover object-[35%_100%]" style={{ filter: `grayscale(${1 - t}) sepia(${(1 - t) * 0.35}) brightness(${0.8 + t * 0.2})` }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/15 via-45% to-black/30" />
+      <p className="f-serif absolute inset-x-6 top-6 text-[min(14cqw,15cqh)] leading-[0.96]">{m === 0 ? "Just poured." : m >= 5 ? "Calm, brewed." : `${m} ${m === 1 ? "minute" : "minutes"} in.`}</p>
+      <Hint off={on}>Slide to let it steep</Hint>
+    </div>
+  );
+}
+
+const POINTS = ["0", "15", "30", "40", "Game."];
+function Tapout() {
+  const [n, set] = useState(0);
+  const [p, setP] = useState({ x: 50, y: 58 });
+  return (
+    <div className="@container absolute inset-0 cursor-pointer select-none overflow-hidden bg-[#B7442E] text-white" onPointerDown={(e) => { const q = at(e); setP({ x: q.u * 100, y: q.v * 100 }); set((k) => (k + 1) % POINTS.length); }}>
+      <svg viewBox="0 0 100 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none" stroke="#fff" strokeOpacity=".85" aria-hidden>
+        <path d="M8 34H92V114H8ZM50 34V114M8 58H92M8 90H92" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+        <path d="M0 74H100" stroke="#1b0d09" strokeOpacity=".85" strokeWidth="9" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <p className="f-anton absolute left-6 top-6 text-[min(23cqw,21cqh)] leading-[0.95]">{POINTS[n]}</p>
+      <p className="absolute right-6 top-7 max-w-[9ch] text-right text-[min(5.4cqw,26px)] font-bold leading-[1.1]">{n === 4 ? "Now book the court." : "Padel at core."}</p>
+      <span className="pointer-events-none absolute transition-[left,top] duration-[420ms] ease-out" style={{ left: `${p.x}%`, top: `${p.y}%` }}>
+        <i key={n} className="padel block h-14 w-14 rounded-full" />
+      </span>
+      <Hint dark off={n > 0}>Tap to play a point</Hint>
+    </div>
+  );
+}
+
+const GEMS = ["On the wrist", "At the neck", "By the ear"];
+function Preyas() {
+  const [i, set] = useState(1);
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#8E2946] text-white" onPointerMove={(e) => { setOn(true); set(Math.max(0, Math.min(2, Math.floor(at(e).u * 3)))); }}>
+      <div className="absolute inset-0 flex">
+        {GEMS.map((g, n) => (
+          <span key={g} className="relative h-full overflow-hidden transition-[flex-grow] duration-700 ease-[cubic-bezier(.5,0,.2,1)]" style={{ flex: `${n === i ? 9 : 1} 1 0%` }}>
+            <Img n={`t-gem-${n + 1}.webp`} className={`absolute inset-0 h-full w-full object-cover ${["object-[70%_50%]", "object-[56%_50%]", "object-[66%_50%]"][n]}`} />
+          </span>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#3b0d1b]/85 via-[#3b0d1b]/10 via-45% to-transparent" />
+      <p className="f-serif absolute inset-x-6 top-6 text-[min(14cqw,14cqh)] leading-[0.96]">One stone.<br />{GEMS[i]}.</p>
+      <Hint off={on}>Try it on</Hint>
+    </div>
+  );
+}
+
+const CELLS = ["Stock", "Bill", "Qty", "Sale", "142", "#REF!", "38", "1,204", "—", "77", "#N/A", "560", "12", "??", "905", "#REF!", "31", "check", "66", "#VALUE!", "old", "18", "7", "2,310", "#N/A", "54", "??", "89"];
+function Inext() {
+  const [u, set] = useState(0.66);
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#0F6DB2]" onPointerMove={(e) => { setOn(true); set(at(e).u); }}>
+      <div className="absolute inset-0 bg-[linear-gradient(160deg,#2a93d6,#07446f)] text-white">
+        <p className="absolute left-6 top-6 text-[min(11.5cqw,13cqh)] font-bold leading-[1] tracking-[-0.04em]">One screen.<br />Whole business.</p>
+        <Img n="inext-board.webp" className="absolute bottom-[90px] left-6 h-[48%] max-w-none rounded-lg object-cover object-left-top shadow-2xl" />
+      </div>
+      <div className="absolute inset-0 bg-white text-[#1a1a1a]" style={{ clipPath: `inset(0 0 0 ${u * 100}%)` }}>
+        <div className="grid h-full grid-cols-4 grid-rows-7 text-[min(4.2cqw,19px)]">
+          {CELLS.map((c, k) => <span key={k} className={`flex items-center justify-end border-b border-r border-[#c9d1d8] px-2 ${k < 4 ? "bg-[#e6efe9] font-bold" : ""} ${/[#?]/.test(c) ? "bg-[#ffd9d6] font-bold text-[#a3120a]" : ""}`}>{c}</span>)}
+        </div>
+      </div>
+      <i className="absolute inset-y-0 w-1 bg-[#F6B21A]" style={{ left: `${u * 100}%` }} />
+      <Hint dark off={on}>Push the spreadsheet away</Hint>
+    </div>
+  );
+}
+
+
 export const covers: Record<string, { el: ReactNode }> = {
   "ronnies-garage": { el: <Ronnie /> },
   "titan-eye": { el: <Titan /> },
@@ -852,6 +998,14 @@ export const covers: Record<string, { el: ReactNode }> = {
   "tint-tales": { el: <Store v="tint-v2" bg="linear-gradient(120deg,#f3d9a4,#c98f3f)" fg="#3B2413"><p className={"f-young text-[min(8.8cqw,13cqh)] leading-[1.02]"}>Don’t browse.<br />Build your own ritual.</p></Store> },
   aruha: { el: <Aruha /> },
   caras: { el: <Caras /> },
+  lure: { el: <Lure /> },
+  "carpet-live": { el: <Carpet /> },
+  starveda: { el: <Starveda /> },
+  "nutri-haul": { el: <Nutri /> },
+  "aura-tisana": { el: <AuraTea /> },
+  tapout: { el: <Tapout /> },
+  preyas: { el: <Preyas /> },
+  inexterp: { el: <Inext /> },
 };
 /** The order on the wall. The first eight show before "Show all" is pressed. */
 export const coverOrder = [
@@ -860,18 +1014,26 @@ export const coverOrder = [
   "gabru",
   "raymond",
   "tokii",
+  "lure",
   "sethi-watch",
   "label-dua",
+  "carpet-live",
+  "tapout",
   "seat-armour",
   "jeveleir",
+  "nutri-haul",
+  "preyas",
   "sita-ram",
   "family-cottage",
   "pushpanjali",
+  "aura-tisana",
+  "inexterp",
   "heal-foods",
   "nooranshi",
   "mamta-saree",
   "bharat-bee",
   "mactac",
+  "starveda",
   "sweet-n-savoury",
   "aure",
   "cafe-gansky",
