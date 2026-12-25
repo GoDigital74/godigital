@@ -137,7 +137,7 @@ export const whyUs = [
   },
   {
     title: "Multi-industry experience",
-    description: "350+ brands across decor, fashion, F&B, healthcare, and more.",
+    description: "55+ brands across decor, fashion, F&B, healthcare, and more.",
   },
   {
     title: "Fast execution",
