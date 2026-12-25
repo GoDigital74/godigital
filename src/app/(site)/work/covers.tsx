@@ -515,7 +515,7 @@ function Coins() {
   const [n, setN] = useState(0);
   return (
     <div className="absolute inset-0 cursor-pointer select-none bg-[#CFE07A] text-[#1F3608]" onClick={() => setN(n + 1)}>
-      <p className="f-anton absolute left-6 top-6 text-[min(20cqw,23cqh)] leading-[0.92]">₹1 in.<br />More<br />out.</p>
+      <p className="f-anton absolute left-6 top-6 text-[min(20cqw,23cqh)] leading-[0.92]">₹1 in.<br />₹5.19<br />out.</p>
       <Img n="push-2.webp" className="absolute -bottom-[14%] -right-[14%] h-[62%] w-auto rounded-full object-cover [aspect-ratio:1]" />
       {n === 0 && <i className="coin absolute right-[12%] top-[9%]">₹1</i>}
       {n > 0 && (
@@ -524,6 +524,7 @@ function Coins() {
           {[0, 1, 2, 3, 4].map((i) => (
             <i key={i} className="coin coin-out absolute bottom-[24%] right-[24%]" style={{ "--dx": `${-60 - i * 62}px`, "--dy": `${-150 - ((i * 73) % 130)}px`, "--fall": `${40 + (i % 2) * 26}px`, animationDelay: `${0.45 + i * 0.09}s` } as React.CSSProperties}>₹1</i>
           ))}
+          <i className="coin coin-out small absolute bottom-[24%] right-[24%]" style={{ "--dx": "40px", "--dy": "-190px", "--fall": "30px", animationDelay: ".95s" } as React.CSSProperties}>19p</i>
         </span>
       )}
       <Hint dark off={n > 0}>Put a rupee in</Hint>
@@ -550,7 +551,7 @@ function Nooranshi() {
   return (
     <div className="absolute inset-0 cursor-pointer bg-[#17120C] text-[#F2D48E]" onPointerEnter={(e) => e.pointerType === "mouse" && set(true)} onPointerLeave={(e) => e.pointerType === "mouse" && set(false)} onClick={(e) => byFinger(e) && set((o) => !o)}>
       <Img n="nooranshi-1.webp" className="absolute inset-0 h-full w-full object-cover object-[50%_22%]" />
-      <p className="f-young absolute inset-x-0 bottom-0 bg-gradient-to-t from-black to-transparent px-6 pb-6 pt-28 text-[min(8.4cqw,42px)] leading-[1.04]">This is how a new store opens.</p>
+      <p className="f-young absolute inset-x-0 bottom-0 bg-gradient-to-t from-black to-transparent px-6 pb-6 pt-28 text-[min(8.4cqw,42px)] leading-[1.04]">2.25 lakh accounts saw this shutter go up.</p>
       <div className="shutter absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(.6,0,.2,1)]" style={{ transform: up ? "translateY(-91%)" : "none" }}>
         <p className="f-marker absolute inset-x-0 top-[34%] -rotate-3 text-center text-[min(17cqw,24cqh)] leading-[0.95] text-[#C4161C]">Opening<br />soon</p>
         <i className="absolute bottom-0 left-0 h-7 w-full bg-gradient-to-b from-[#8c9093] to-[#54585b]" />
@@ -615,7 +616,7 @@ function Cottage() {
           </div>
         ))}
       </div>
-      <p className="absolute bottom-[72px] right-6 max-w-[14ch] text-right text-[min(7cqw,44px)] font-bold leading-[1] tracking-[-0.03em]">The shop floor is the studio.</p>
+      <p className="absolute bottom-[72px] right-6 max-w-[14ch] text-right text-[min(7cqw,44px)] font-bold leading-[1] tracking-[-0.03em]">11.35 lakh accounts met this rail.</p>
       <Hint dark off={on}>Run your hand along</Hint>
     </div>
   );
