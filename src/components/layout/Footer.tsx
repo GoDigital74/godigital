@@ -141,6 +141,11 @@ export function Footer() {
 
               {/* Copyright */}
               <div className="footer-animate text-center text-md text-gray-600 md:text-right">
+                <p className="mb-1 flex flex-wrap items-center justify-center gap-x-2 md:justify-end">
+                  <a href="tel:+918076625588" className="transition-colors hover:text-[#6495ED]">+91 80766 25588</a>
+                  <span aria-hidden="true">·</span>
+                  <a href="mailto:godigital74@gmail.com" className="transition-colors hover:text-[#6495ED]">godigital74@gmail.com</a>
+                </p>
                 <p className="flex items-center justify-center gap-1.5 md:justify-end">
                   Built with <span className="text-[#6495ED] text-xl">♥</span> in India.
                 </p>
