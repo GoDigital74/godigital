@@ -39,7 +39,7 @@ async function getFeaturedProjects() {
   const query = `
     *[_type == "project"] | order(_createdAt desc) {
       "id": slug.current,
-      "brand": title,
+      brand,
       "industry": category,
       "result": desc,
       "image": bannerImage.asset->url
