@@ -211,7 +211,7 @@ export default function ProjectTemplate({ project: p, all = [] }: { project: Pro
   const facts = (p.cardMetrics ?? []).filter((m) => m.value);
 
   return (
-    <main className={`case ${coverFonts} bg-[#0A0A0A] text-white`}>
+    <main className={`case work-type ${coverFonts} bg-[#0A0A0A] text-white`}>
       {/* THE BRAND */}
       <section style={{ background: bg, color: fg }} className="pb-10 pt-[104px] md:pb-14 md:pt-[124px]">
         <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-16`}>

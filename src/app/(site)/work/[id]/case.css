@@ -2,11 +2,11 @@
 .case h1, .case h3, .case dd, .case p { overflow-wrap: anywhere; }
 .case dl > div > div, .case li { min-width: 0; }
 
-/* The main phrase of the headline, painted over in the brand's own colours. */
-.mark { background: linear-gradient(var(--m), var(--m)) 0 0 / 100% 100% no-repeat; color: var(--t); padding: .02em .16em .06em; margin: 0 -.04em; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* The main phrase of the headline, painted over in the brand's own colours. The height is set in em, so it never touches the lines around it in any font. */
+.mark { background: linear-gradient(var(--m), var(--m)) 0 50% / 100% 1.03em no-repeat; color: var(--t); padding: 0 .16em; margin: 0 -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (prefers-reduced-motion: no-preference) {
   .mark { animation: mark .9s .15s cubic-bezier(.65,0,.2,1) both; }
-  @keyframes mark { from { background-size: 0 100%; color: var(--m); } 60% { color: var(--m); } }
+  @keyframes mark { from { background-size: 0 1.03em; color: var(--m); } 60% { color: var(--m); } }
 }
 
 /* Upright pictures share one height: each takes width in proportion to its shape. */
