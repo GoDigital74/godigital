@@ -55,3 +55,7 @@
 .foil-first i { display: block; }
 @media (max-width: 767px) { .foil-first p { left: calc(16px - var(--s) * .03); } }
 @media (max-width: 699px) { .foil-first p { --s: min(calc(86cqw / 2.64), 14cqh); top: calc(49cqh - var(--s) * 2.1635); } .foil-first span { display: block; } }
+
+.padel { background: radial-gradient(circle at 34% 28%, #f6ff8a, #cfe52b 55%, #93a80f); box-shadow: inset -4px -6px 10px rgba(60,70,0,.45); margin: -28px 0 0 -28px; }
+@media (prefers-reduced-motion: no-preference) { .padel { animation: padel .75s cubic-bezier(.3,0,.5,1) both; } }
+@keyframes padel { 0% { transform: scale(1); filter: drop-shadow(0 6px 4px rgba(0,0,0,.35)); } 35% { transform: translateY(-34px) scale(1.7); filter: drop-shadow(0 60px 14px rgba(0,0,0,.25)); } 70% { transform: scale(1); filter: drop-shadow(0 4px 3px rgba(0,0,0,.4)); } 84% { transform: translateY(-10px) scale(1.15); } 100% { transform: scale(1); filter: drop-shadow(0 6px 4px rgba(0,0,0,.35)); } }
