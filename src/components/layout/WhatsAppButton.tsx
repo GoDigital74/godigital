@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 const WA_LINK =
-  "https://wa.me/918076625588?text=Hi%20GoDigital%2C%20I%27d%20like%20to%20discuss%20growing%20my%20brand.";
+  "https://wa.me/918076625588?text=Hi%20Go%20Digital%2C%20I%27d%20like%20to%20discuss%20growing%20my%20brand.";
 
 export function WhatsAppButton() {
   const pathname = usePathname();
@@ -14,7 +14,7 @@ export function WhatsAppButton() {
       href={WA_LINK}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with GoDigital on WhatsApp"
+      aria-label="Chat with Go Digital on WhatsApp"
       className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg transition-transform hover:scale-110 md:bottom-8 md:right-8"
     >
       <svg viewBox="0 0 32 32" className="h-7 w-7 fill-white" aria-hidden="true">
