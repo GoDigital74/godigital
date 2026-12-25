@@ -5,20 +5,20 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "D2C & Shopify Case Studies: Brands We Have Grown",
-  description: "Real results from 55+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by GoDigital, Delhi.",
+  description: "Real results from 55+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by Go Digital, Delhi.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
-    title: "D2C & Shopify Case Studies: Brands We Have Grown | GoDigital",
-    description: "Real results from 55+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by GoDigital, Delhi.",
+    title: "D2C & Shopify Case Studies: Brands We Have Grown | Go Digital",
+    description: "Real results from 55+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by Go Digital, Delhi.",
     url: "https://www.godigitalagency.in/work",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "D2C & Shopify Case Studies: Brands We Have Grown | GoDigital",
-    description: "Real results from 55+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by GoDigital, Delhi.",
+    title: "D2C & Shopify Case Studies: Brands We Have Grown | Go Digital",
+    description: "Real results from 55+ D2C, ecommerce and retail brands, Raymond and Titan Eye among them: Meta & Google Ads, Shopify development and SEO by Go Digital, Delhi.",
     images: ["/og-image.png"],
   },
 };

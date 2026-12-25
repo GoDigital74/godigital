@@ -10,13 +10,13 @@ const SITE = "https://www.godigitalagency.in";
 // SEO: keyword-rich title that stays readable in Google (about 60 characters)
 function buildTitle(brand: string, desc?: string) {
   const withDesc = desc ? `${brand} Case Study: ${desc}` : "";
-  if (withDesc && withDesc.length <= 62) return `${withDesc} | GoDigital`;
-  return `${brand} Case Study: Strategy & Results | GoDigital`;
+  if (withDesc && withDesc.length <= 62) return `${withDesc} | Go Digital`;
+  return `${brand} Case Study: Strategy & Results | Go Digital`;
 }
 
 function buildDescription(brand: string, desc?: string) {
-  const what = desc ? desc.toLowerCase() : "growth marketing";
-  return `How GoDigital, a Delhi digital marketing & Shopify agency, delivered ${what} for ${brand}. See the strategy, execution and results, then book a free growth call.`;
+  const what = desc || "growth marketing";
+  return `How Go Digital, a Delhi digital marketing & Shopify agency, delivered ${what} for ${brand}. See the strategy, execution and results, then book a free growth call.`;
 }
 
 export async function generateMetadata({
@@ -29,16 +29,18 @@ export async function generateMetadata({
   const query = `*[_type == "project" && slug.current == $id][0]{
     brand,
     desc,
+    seoTitle,
+    seoDescription,
     "imageUrl": coverImage.asset->url
   }`;
   const project = await client.fetch(query, { id });
 
   if (!project) {
-    return { title: { absolute: "Case Study Not Found | GoDigital" } };
+    return { title: { absolute: "Case Study Not Found | Go Digital" } };
   }
 
-  const title = buildTitle(project.brand, project.desc);
-  const description = buildDescription(project.brand, project.desc);
+  const title = project.seoTitle || buildTitle(project.brand, project.desc);
+  const description = project.seoDescription || buildDescription(project.brand, project.desc);
   const url = `${SITE}/work/${id}`;
   const images = project.imageUrl ? [project.imageUrl] : ["/og-image.png"];
 
@@ -74,7 +76,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
     "videoUrl": video,
 
-    "images": images[]{
+    "images": images[defined(image.asset)]{
       title,
       desc,
       "url": image.asset->url
@@ -97,14 +99,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         "@type": "CreativeWork",
         "@id": `${url}#casestudy`,
         name: `${project.brand} Case Study`,
-        headline: buildTitle(project.brand, project.desc).replace(" | GoDigital", ""),
-        description: buildDescription(project.brand, project.desc),
+        headline: project.seoTitle || buildTitle(project.brand, project.desc).replace(" | Go Digital", ""),
+        description: project.seoDescription || buildDescription(project.brand, project.desc),
         url,
         genre: "Case study",
         about: project.desc || "Digital marketing case study",
         ...(project.bannerImage ? { image: project.bannerImage } : {}),
-        author: { "@type": "Organization", name: "GoDigital", url: SITE },
-        publisher: { "@type": "Organization", name: "GoDigital", url: SITE },
+        author: { "@type": "Organization", name: "Go Digital", url: SITE },
+        publisher: { "@type": "Organization", name: "Go Digital", url: SITE },
       },
       {
         "@type": "BreadcrumbList",

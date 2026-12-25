@@ -77,13 +77,14 @@ export const findWork = (slug?: string | null, name?: string | null) =>
   works.find((w) => (slug && plain(w.slug ?? w.id) === plain(slug)) || (name && plain(w.name) === plain(name)) || (slug && plain(w.id) === plain(slug)));
 
 /**
- * Puts /studio and work-data.ts together. A field left empty at /studio keeps the text already on the page.
+ * Decides what the Work page shows. Only brands that have an entry at /studio appear: no entry, no brand.
+ * work-data.ts adds the hand-made cover and the short text to those entries, unless the same field is filled at /studio.
  * Brands that exist only at /studio come back in `fresh`, in the order given (newest first).
  */
 export function mergeStudio(studies: CaseStudy[]) {
   const edits = new Map<string, CaseStudy>();
   const fresh: NewBrand[] = [];
-  const numbers = new Map<string, Result>(results.map((r) => [r.id, r]));
+  const numbers = new Map<string, Result>();
   const added: Result[] = [];
 
   for (const c of studies) {
@@ -115,14 +116,12 @@ export function mergeStudio(studies: CaseStudy[]) {
   for (const w of works) {
     const c = edits.get(w.id);
     const k = c?.work ?? {};
-    if (k.hide) {
-      numbers.delete(w.id);
-      continue;
-    }
+    if (!c || k.hide) continue;
     const pictures = (k.pictures ?? []).flatMap((p) => (p?.url && p.w && p.h ? [{ url: p.url, w: p.w, h: p.h, cap: text(p.cap) }] : []));
     wall.push({
       ...w,
       kind: "work",
+      slug: c.id,
       headline: text(k.headline) ?? w.headline,
       stuck: text(k.stuck) ?? w.stuck,
       did: list(k.did) ?? w.did,
@@ -132,14 +131,13 @@ export function mergeStudio(studies: CaseStudy[]) {
       services: servicesOf(k.services) ?? w.services,
       shots: k.onlyMine && pictures.length ? [] : w.shots,
       pictures,
-      cover: k.ownCover ? c?.image ?? null : null,
+      cover: k.ownCover ? c.image ?? null : null,
     });
-    const figure = text(k.figure);
-    if (figure) {
-      const row = { id: w.id, figure, means: text(k.means) ?? numbers.get(w.id)?.means ?? "" };
-      if (numbers.has(w.id)) numbers.set(w.id, row);
-      else added.push(row);
-    }
+    const base = results.find((r) => r.id === w.id);
+    const figure = text(k.figure) ?? base?.figure;
+    if (figure) numbers.set(w.id, { id: w.id, figure, means: text(k.means) ?? base?.means ?? "" });
   }
-  return { fresh, wall, numbers: [...numbers.values(), ...added] };
+  const order = new Map(results.map((r, i) => [r.id, i]));
+  const rows = [...numbers.values()].sort((a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99));
+  return { fresh, wall, numbers: [...rows, ...added] };
 }

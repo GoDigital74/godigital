@@ -10,7 +10,6 @@ import { covers, coverOrder, Wipe } from "./covers";
 import { coverFonts } from "./fonts";
 import "./work.css";
 import {
-  alsoWorkedWith,
   industries,
   industryNames,
   services,
@@ -18,7 +17,7 @@ import {
   type Service,
   type Shot,
 } from "@/lib/work-data";
-import { mergeStudio, plain, type CaseStudy, type NewBrand, type WallWork } from "@/lib/work-new";
+import { mergeStudio, type CaseStudy, type NewBrand, type WallWork } from "@/lib/work-new";
 
 type Filter = { industry: Industry | null; service: Service | null };
 
@@ -566,7 +565,10 @@ export default function WorkClient({ initialCaseStudies }: { initialCaseStudies:
 
   // New brands from /studio first, then the wall in its own order.
   const everyone = useMemo(() => [...fresh, ...hung], [fresh, hung]);
-  const freshNames = new Set(fresh.map((b) => plain(b.name)));
+
+  // Only offer a filter that has a brand behind it.
+  const industriesHere = industryKeys.filter((k) => everyone.some((w) => w.industry === k));
+  const servicesHere = serviceKeys.filter((k) => everyone.some((w) => w.services.includes(k)));
 
   const choose = (next: Partial<Filter>) => {
     let f = { ...filter, ...next };
@@ -609,8 +611,8 @@ export default function WorkClient({ initialCaseStudies }: { initialCaseStudies:
       {/* THE SLIM FILTER: solid behind the header, so nothing slides past above it */}
       <div ref={bar} inert={!slim} className={`fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-[#0A0A0A] pt-[86px] transition-opacity duration-200 ${slim ? "" : "pointer-events-none opacity-0"}`}>
         <div className="mx-auto grid max-w-[1500px] grid-cols-2 items-center gap-2.5 px-4 pb-3 text-white md:flex md:gap-3 md:px-8">
-          <Picker label="What we did" value={filter.service} onPick={(k) => choose({ service: k })} all="All services" items={serviceKeys.map((k) => [k, `${services[k].name} (${inService(k)})`])} />
-          <Picker label="Industry" value={filter.industry} onPick={(k) => choose({ industry: k })} all="All industries" items={industryKeys.map((k) => [k, `${industryNames[k]} (${inIndustry(k)})`])} />
+          <Picker label="What we did" value={filter.service} onPick={(k) => choose({ service: k })} all="All services" items={servicesHere.map((k) => [k, `${services[k].name} (${inService(k)})`])} />
+          <Picker label="Industry" value={filter.industry} onPick={(k) => choose({ industry: k })} all="All industries" items={industriesHere.map((k) => [k, `${industryNames[k]} (${inIndustry(k)})`])} />
           {filtered && <button type="button" onClick={() => choose({ industry: null, service: null })} className="min-h-11 cursor-pointer px-2 text-base font-semibold underline decoration-white/40 decoration-2 underline-offset-[6px] hover:decoration-[#6495ED] focus-visible:outline-3 focus-visible:outline-[#6495ED] max-md:hidden">Show all</button>}
           <p className="ml-auto text-base text-gray-300 max-md:hidden">Showing {wallNow.length} of {everyone.length} brands</p>
         </div>
@@ -622,13 +624,13 @@ export default function WorkClient({ initialCaseStudies }: { initialCaseStudies:
         <div className="mx-auto grid max-w-[1500px] gap-3 px-4 text-white md:px-8">
           <Row label="What we did" name="service" value={filter.service}>
             <Pill on={!filter.service} n={inService(null)} onClick={() => choose({ service: null })}>All</Pill>
-            {serviceKeys.map((k) => (
+            {servicesHere.map((k) => (
               <Pill key={k} on={filter.service === k} n={inService(k)} onClick={() => choose({ service: filter.service === k ? null : k })}>{services[k].name}</Pill>
             ))}
           </Row>
           <Row label="Industry" name="industry" value={filter.industry}>
             <Pill on={!filter.industry} n={inIndustry(null)} onClick={() => choose({ industry: null })}>All</Pill>
-            {industryKeys.map((k) => (
+            {industriesHere.map((k) => (
               <Pill key={k} on={filter.industry === k} n={inIndustry(k)} onClick={() => choose({ industry: filter.industry === k ? null : k })}>{industryNames[k]}</Pill>
             ))}
           </Row>
@@ -689,22 +691,7 @@ export default function WorkClient({ initialCaseStudies }: { initialCaseStudies:
         </table>
       </section>
 
-      {/* EVERYONE ELSE */}
-      <section className="mx-auto mt-24 max-w-[1500px] px-4 text-white md:mt-32 md:px-8">
-        <h2 className="text-[36px] font-bold leading-[1.05] tracking-[-0.035em] md:text-[60px]">Also worked with</h2>
-        <table className="mt-8 w-full border-collapse text-left md:mt-12">
-          <thead className="sr-only"><tr><th scope="col">Industry</th><th scope="col">Brands</th></tr></thead>
-          <tbody>
-            {alsoWorkedWith.map(([k, list]) => [k, list.filter((n) => !freshNames.has(plain(n)))] as const).filter(([, names]) => names.length).map(([k, names]) => (
-              <tr key={k} className="block border-t border-white/20 py-4 align-baseline md:table-row md:py-0">
-                <th scope="row" className="block pb-1 text-base font-medium text-gray-300 md:table-cell md:w-[19%] md:py-5 md:pr-6">{k}</th>
-                <td className="block text-[20px] font-semibold leading-snug tracking-tight md:table-cell md:py-5 md:text-[26px]">{names.map((n, i) => <span key={n}><span className="whitespace-nowrap">{n}{i < names.length - 1 ? "," : ""}</span> </span>)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-10 max-w-[70ch] text-[16px] leading-relaxed text-gray-300">We drew the covers on this page ourselves. The posts, ads and stores inside each brand are the real ones.</p>
-      </section>
+      <p className="mx-auto mt-10 max-w-[1500px] px-4 text-[16px] leading-relaxed text-gray-300 md:px-8">We drew the covers on this page ourselves. The posts, ads and stores inside each brand are the real ones.</p>
 
       {/* NEXT */}
       <section className="mx-auto mt-24 max-w-[1500px] md:mt-32 px-4 md:px-8">

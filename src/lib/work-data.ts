@@ -746,15 +746,3 @@ export const results: { id: string; figure: string; means: string }[] = [
   { id: "cafe-gansky", figure: "+42%", means: "people on weekends" },
   { id: "ronnies-garage", figure: "1 to 2", means: "outlets, within a year" },
 ];
-
-// Clients we have worked with whose work isn't shown above yet, by industry.
-export const alsoWorkedWith: [string, string[]][] = [
-  ["Fashion", ["Malhotra Sons", "MM Creations"]],
-  ["Skin care", ["Lemmorte", "Glow & Beam"]],
-  ["Food", ["Aura Tisana", "Englut Restaurant"]],
-  ["Watches and jewellery", ["Kiratlux", "Preyas Jewellery"]],
-  ["Home decor", ["Home Era", "LLure", "Carpet Live"]],
-  ["Pets", ["Healthy Pet", "Homa Pet", "Amorove"]],
-  ["Wellness and spiritual", ["The Starveda", "Nutri Haul", "Folktalks", "Kirandeep"]],
-  ["IT, games and more", ["I Nextrap Solution", "Tapout.club", "Jiya JR"]],
-];

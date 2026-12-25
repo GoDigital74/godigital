@@ -68,6 +68,23 @@ export const projectSchema = defineType({
       description: "A brief one-liner shown on the card in the /work grid (e.g., 'Amazon Optimization & Shopify Migration Strategy')",
     }),
     defineField({
+      name: "seoTitle",
+      title: "Google Title",
+      type: "string",
+      group: "meta",
+      description: "The blue line in Google. Put the brand and the main result first. Up to 60 characters.",
+      validation: (Rule) => Rule.max(60).warning("Google cuts titles longer than about 60 characters."),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "Google Description",
+      type: "text",
+      rows: 3,
+      group: "meta",
+      description: "The grey text under the title in Google. Up to 160 characters.",
+      validation: (Rule) => Rule.max(160).warning("Google cuts descriptions longer than about 160 characters."),
+    }),
+    defineField({
       name: "date",
       title: "Date (Used for Sorting)",
       type: "date",
