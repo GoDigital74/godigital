@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Go Digital",
   },
   description:
-    "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
+    "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 55+ brands grown. Book a free call.",
   keywords: [
     "digital marketing",
     "agency",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
-      "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
+      "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 55+ brands grown. Book a free call.",
     siteName: "Go Digital",
     images: [
       {
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Go Digital – Digital Marketing Agency in Delhi | Meta Ads & Shopify",
     description:
-      "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 350+ brands grown. Book a free call.",
+      "Go Digital is a Delhi-based digital marketing agency for D2C & ecommerce brands: Meta & Google Ads, Shopify development and SEO. 55+ brands grown. Book a free call.",
     creator: "@godigital",
     images: ["/og-image.png"],
   },

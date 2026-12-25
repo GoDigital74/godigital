@@ -5,14 +5,14 @@ import AboutClient from "./AboutClient";
 export const metadata: Metadata = {
   title: { absolute: "About Go Digital | D2C, Shopify & Meta Ads Agency in Delhi" },
   description:
-    "Go Digital is a Delhi-based digital marketing agency founded by Aman Agarwal in 2024. 350+ D2C and ecommerce brands grown with Meta & Google Ads, Shopify and SEO.",
+    "Go Digital is a Delhi-based digital marketing agency founded by Aman Agarwal in 2024. 55+ D2C and ecommerce brands grown with Meta & Google Ads, Shopify and SEO.",
   alternates: {
     canonical: "https://www.godigitalagency.in/about",
   },
   openGraph: {
     title: "About Go Digital | D2C & Shopify Marketing Agency",
     description:
-      "Meet Go Digital: strategy, creative and performance marketing that help D2C brands attract, convert and scale. 350+ brands grown.",
+      "Meet Go Digital: strategy, creative and performance marketing that help D2C brands attract, convert and scale. 55+ brands grown.",
     url: "https://www.godigitalagency.in/about",
     siteName: "Go Digital",
     images: ["/og-image.png"],
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Go Digital | D2C & Shopify Marketing Agency",
     description:
-      "Meet Go Digital: strategy, creative and performance marketing that help D2C brands attract, convert and scale. 350+ brands grown.",
+      "Meet Go Digital: strategy, creative and performance marketing that help D2C brands attract, convert and scale. 55+ brands grown.",
     images: ["/og-image.png"],
   },
 };

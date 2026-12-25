@@ -26,7 +26,7 @@ const services = [
 const faqs = [
   {
     q: "What does GoDigital do?",
-    a: "GoDigital is a digital marketing agency in Delhi that helps D2C, ecommerce and retail brands grow through performance marketing (Meta Ads and Google Ads), Shopify development, SEO and social media. We have worked with 350+ brands across fashion, beauty, jewellery, food & beverage, healthcare and hospitality.",
+    a: "GoDigital is a digital marketing agency in Delhi that helps D2C, ecommerce and retail brands grow through performance marketing (Meta Ads and Google Ads), Shopify development, SEO and social media. We have worked with 55+ brands across fashion, beauty, jewellery, food & beverage, healthcare and hospitality.",
   },
   {
     q: "Where is GoDigital located?",
