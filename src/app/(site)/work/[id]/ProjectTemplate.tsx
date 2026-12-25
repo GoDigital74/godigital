@@ -1336,7 +1336,7 @@ export default function ProjectTemplate({ project }: { project: any }) {
                       {img.url ? (
                         <Image
                           src={img.url}
-                          alt={img.title || `Featured work ${i + 1}`}
+                          alt={`${project.brand}: ${img.title || `work by Go Digital ${i + 1}`}`}
                           width={1200}
                           height={1200}
                           className="w-full h-auto object-contain"
