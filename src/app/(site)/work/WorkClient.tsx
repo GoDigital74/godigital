@@ -605,7 +605,7 @@ export default function WorkClient({ initialCaseStudies }: { initialCaseStudies:
   const inService = (k: Service | null) => count({ industry: filter.industry, service: k }, { industry: null, service: k });
   const inIndustry = (k: Industry | null) => count({ industry: k, service: filter.service }, { industry: k, service: null });
   return (
-    <main className={`${coverFonts} min-h-screen bg-[#0A0A0A] pb-24`}>
+    <main className={`work-type ${coverFonts} min-h-screen bg-[#0A0A0A] pb-24`}>
       <ScratchCard />
 
       {/* THE SLIM FILTER: solid behind the header, so nothing slides past above it */}

@@ -1,6 +1,6 @@
 import { client } from "@/sanity/lib/client";
 import { notFound } from "next/navigation";
-import ProjectTemplate from "./ProjectTemplate";
+import ProjectTemplate, { type Neighbour, type Project } from "./ProjectTemplate";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -72,18 +72,36 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   // 2. Fetch the dynamically managed project from Sanity
   const query = `*[_type == "project" && slug.current == $id][0]{
     ...,
+    "slug": slug.current,
     "bannerImage": bannerImage.asset->url,
+    "bannerFile": bannerImage.asset->originalFilename,
+    "coverImage": coverImage.asset->url,
+    "paint": coverImage.asset->metadata.palette.dominant{background, foreground},
+    "ownCover": workOwnCover,
 
     "videoUrl": video,
 
     "images": images[defined(image.asset)]{
       title,
       desc,
-      "url": image.asset->url
+      "url": image.asset->url,
+      "w": image.asset->metadata.dimensions.width,
+      "h": image.asset->metadata.dimensions.height,
+      "file": image.asset->originalFilename
     }
   }`;
 
-  const project = await client.fetch(query, { id });
+  // Every brand on the wall, to know which one comes next
+  const othersQuery = `*[_type == "project" && defined(slug.current) && defined(brand) && workHide != true] | order(coalesce(date, _createdAt) desc){
+    "slug": slug.current,
+    brand,
+    desc,
+    "coverImage": coverImage.asset->url,
+    "paint": coverImage.asset->metadata.palette.dominant{background, foreground},
+    "ownCover": workOwnCover
+  }`;
+
+  const [project, all] = await Promise.all([client.fetch<Project | null>(query, { id }), client.fetch<Neighbour[]>(othersQuery)]);
 
   // 3. If Sanity doesn't have the data, throw a clean 404
   if (!project) {
@@ -99,8 +117,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         "@type": "CreativeWork",
         "@id": `${url}#casestudy`,
         name: `${project.brand} Case Study`,
-        headline: project.seoTitle || buildTitle(project.brand, project.desc).replace(" | Go Digital", ""),
-        description: project.seoDescription || buildDescription(project.brand, project.desc),
+        headline: project.seoTitle || buildTitle(project.brand, project.desc ?? undefined).replace(" | Go Digital", ""),
+        description: project.seoDescription || buildDescription(project.brand, project.desc ?? undefined),
         url,
         genre: "Case study",
         about: project.desc || "Digital marketing case study",
@@ -126,7 +144,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <ProjectTemplate project={project} />
+      <ProjectTemplate project={project} all={all ?? []} />
     </>
   );
 }
