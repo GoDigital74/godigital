@@ -1,3 +1,6 @@
+/* The site loads Geist but falls back to each device's own font. These pages use it, so they look the same on every phone and laptop. */
+.work-type { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; }
+
 .f-anton { font-family: var(--font-anton), Impact, sans-serif; letter-spacing: -0.005em; }
 .f-titan { font-family: var(--font-titan), system-ui, sans-serif; }
 .f-young { font-family: var(--font-young), Georgia, serif; }
