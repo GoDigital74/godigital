@@ -58,7 +58,10 @@ export const projectSchema = defineType({
           "Automotive",
           "Home & Decor",
           "Sports & Leisure",
-          "Software"
+          "Software",
+          "Pets",
+          "Spiritual",
+          "Awards & Gifts"
         ],
       },
     }),
