@@ -23,20 +23,20 @@ async function getJobs() {
 }
 export const metadata: Metadata = {
   title: "Go Digital Careers – Digital Marketing Jobs in Delhi",
-  description: "Careers at Go Digital, a Delhi digital marketing and Shopify agency. Join our team working on Meta Ads, Google Ads, Shopify and social media for 350+ D2C brands.",
+  description: "Careers at Go Digital, a Delhi digital marketing and Shopify agency. Join our team working on Meta Ads, Google Ads, Shopify and social media for 55+ D2C brands.",
   alternates: {
     canonical: "/careers",
   },
   openGraph: {
     title: "Go Digital Careers – Digital Marketing Jobs in Delhi",
-    description: "Careers at Go Digital, a Delhi digital marketing and Shopify agency. Join our team working on Meta Ads, Google Ads, Shopify and social media for 350+ D2C brands.",
+    description: "Careers at Go Digital, a Delhi digital marketing and Shopify agency. Join our team working on Meta Ads, Google Ads, Shopify and social media for 55+ D2C brands.",
     url: "https://www.godigitalagency.in/careers",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Careers | Join GoDigital",
-    description: "Careers at Go Digital, a Delhi digital marketing and Shopify agency. Join our team working on Meta Ads, Google Ads, Shopify and social media for 350+ D2C brands.",
+    description: "Careers at Go Digital, a Delhi digital marketing and Shopify agency. Join our team working on Meta Ads, Google Ads, Shopify and social media for 55+ D2C brands.",
     images: ["/og-image.png"],
   },
 };
