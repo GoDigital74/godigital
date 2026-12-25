@@ -1,4 +1,8 @@
 import { defineType, defineField, defineArrayMember } from "sanity";
+import { industryNames, services } from "@/lib/work-data";
+import { NowOnPage } from "./NowOnPage";
+
+const pairs = (o: Record<string, string>) => Object.entries(o).map(([value, title]) => ({ title, value }));
 
 export const projectSchema = defineType({
   name: "project",
@@ -12,6 +16,7 @@ export const projectSchema = defineType({
     { name: "media", title: "5. Featured Work (Images)" },
     { name: "video", title: "6. Video Showcase" }, // NEW GROUP ADDED
     { name: "results", title: "7. Outcomes & Quote" }, // BUMPED TO 7
+    { name: "work", title: "8. Work Page (/work)" },
   ],
   fields: [
     // ==========================================
@@ -271,6 +276,90 @@ export const projectSchema = defineType({
       rows: 4,
       description: "The large stylized quote at the very bottom of the page."
     }),
+
+    // ==========================================
+    // GROUP 8: WORK PAGE (/work). Every field is optional.
+    // ==========================================
+    defineField({
+      name: "workHeadline",
+      title: "Headline",
+      type: "string",
+      group: "work",
+      description: "The line under the brand name, and the big title when it is opened. Leave any field here empty to keep what the page shows now.",
+      components: { input: NowOnPage },
+    }),
+    defineField({ name: "workStuck", title: "What was stuck", type: "text", rows: 2, group: "work", components: { input: NowOnPage } }),
+    defineField({
+      name: "workDid",
+      title: "What we did",
+      type: "array",
+      group: "work",
+      description: "One point per line. If you add any, they replace the whole list on the page.",
+      of: [defineArrayMember({ type: "string" })],
+      components: { input: NowOnPage },
+    }),
+    defineField({ name: "workNow", title: "What changed", type: "text", rows: 2, group: "work", components: { input: NowOnPage } }),
+    defineField({
+      name: "workSource",
+      title: "Source of the numbers",
+      type: "string",
+      group: "work",
+      description: "e.g., Meta Ads Manager, December 2026",
+      components: { input: NowOnPage },
+    }),
+    defineField({
+      name: "workIndustry",
+      title: "Industry filter",
+      type: "string",
+      group: "work",
+      options: { list: pairs(industryNames) },
+      components: { input: NowOnPage },
+    }),
+    defineField({
+      name: "workServices",
+      title: "What we did filter",
+      type: "array",
+      group: "work",
+      of: [defineArrayMember({ type: "string" })],
+      options: { list: pairs(Object.fromEntries(Object.entries(services).map(([k, v]) => [k, v.name]))) },
+      components: { input: NowOnPage },
+    }),
+    defineField({
+      name: "resultFigure",
+      title: "Results table: number",
+      type: "string",
+      group: "work",
+      description: "e.g., 5x or ₹10L+. Adds or changes this brand's row in 'Every number, in one place'.",
+      components: { input: NowOnPage },
+    }),
+    defineField({
+      name: "resultMeans",
+      title: "Results table: what it means",
+      type: "string",
+      group: "work",
+      description: "e.g., back on ad spend",
+      components: { input: NowOnPage },
+    }),
+    defineField({
+      name: "workPictures",
+      title: "Pictures of the work",
+      type: "array",
+      group: "work",
+      description: "Shown first when the brand is opened on the Work page.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            { name: "image", title: "Picture", type: "image" },
+            { name: "caption", title: "Caption", type: "string" },
+          ],
+          preview: { select: { title: "caption", media: "image" } },
+        }),
+      ],
+    }),
+    defineField({ name: "workOnlyMine", title: "Show only the pictures above, remove the old ones", type: "boolean", group: "work", initialValue: false }),
+    defineField({ name: "workOwnCover", title: "Use my Cover Image instead of the moving cover", type: "boolean", group: "work", initialValue: false }),
+    defineField({ name: "workHide", title: "Hide this brand from the Work page", type: "boolean", group: "work", initialValue: false }),
   ],
   
   // This customizes how the document looks in the list view (before you click edit)
