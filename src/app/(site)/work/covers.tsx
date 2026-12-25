@@ -971,6 +971,83 @@ function Inext() {
 }
 
 
+const BUILD = ["homeera-day", "homeera-day15", "homeera-open"];
+function HomeEra() {
+  const [i, set] = useState(0);
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#1C1410] text-white" onPointerMove={(e) => { setOn(true); set(Math.max(0, Math.min(2, Math.floor(at(e).u * 3)))); }}>
+      <div className="absolute bottom-[-6%] left-1/2 h-[74%] -translate-x-1/2 overflow-hidden rounded-[22px] shadow-[0_20px_60px_rgba(0,0,0,.6)] ring-4 ring-white/15 [aspect-ratio:378/674]">
+        {BUILD.map((b, n) => <Img key={b} n={`${b}.webp`} className={`absolute inset-0 h-full w-full object-cover transition-[clip-path] duration-700 ease-[cubic-bezier(.6,0,.2,1)] ${n <= i ? "[clip-path:inset(0)]" : "[clip-path:inset(100%_0_0_0)]"}`} />)}
+      </div>
+      <p className="f-serif absolute inset-x-6 top-6 text-[min(12.5cqw,12.5cqh)] leading-[0.98]">{i === 2 ? <>And then,<br />the doors open.</> : <>Don’t wait for<br />opening day.</>}</p>
+      <Hint off={on}>Slide to build it</Hint>
+    </div>
+  );
+}
+
+const BOOKS = ["Shani", "Durga", "Krishna", "Ganesh", "Shiv", "Lakshmi"];
+function Folktales() {
+  const [i, set] = useState(2);
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#F0DDBB] text-[#5E1224]" onPointerMove={(e) => { setOn(true); set(Math.max(0, Math.min(5, Math.floor(at(e).u * 6)))); }}>
+      <p className="f-young absolute inset-x-6 top-6 text-[min(11cqw,12cqh)] leading-[1]">Pull a story<br />off the shelf.</p>
+      {BOOKS.map((b, n) => (
+        <Img key={b} n={`t-book-${n + 1}.webp`} className="absolute bottom-0 h-[58%] w-[38cqw] rounded-t-sm object-cover object-top shadow-[-10px_0_24px_rgba(60,20,0,.35)] transition-transform duration-500 ease-[cubic-bezier(.2,.9,.3,1.15)]" style={{ left: `${2 + n * 11.6}cqw`, zIndex: n === i ? 10 : 6 - Math.abs(n - i), transform: n === i ? "translateY(-8%) scale(1.04)" : "none" }} />
+      ))}
+      <Hint dark off={on}>Slide along the shelf</Hint>
+    </div>
+  );
+}
+
+const HOURS = [["Morning puja", "Rose"], ["Meditation", "Sandal"], ["Evening aarti", "Jasmine"], ["A quiet room", "Tuberose"]];
+function Kirandeep() {
+  const [i, set] = useState(0);
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#7A1420] text-white" onPointerMove={(e) => { setOn(true); set(Math.max(0, Math.min(3, Math.floor(at(e).u * 4)))); }}>
+      {HOURS.map(([h], n) => <Img key={h} n={`t-agar-${n + 1}.webp`} className={`absolute inset-x-0 bottom-0 h-[72%] w-full object-cover object-[50%_38%] transition-opacity duration-500 [mask-image:linear-gradient(transparent,#000_16%)] ${n === i ? "" : "opacity-0"}`} />)}
+      <p className="f-serif absolute inset-x-6 top-6 text-[min(13cqw,13cqh)] leading-[0.98]">{HOURS[i][0]}.<br />{HOURS[i][1]}.</p>
+      <Hint off={on}>Slide through the day</Hint>
+    </div>
+  );
+}
+
+const WINNERS = ["Best Salesperson", "Class Topper", "Player of the Match", "Your Name Here"];
+function Jiya() {
+  const [n, set] = useState(0);
+  return (
+    <div className="absolute inset-0 cursor-pointer select-none overflow-hidden bg-[#D9CBB2] text-[#1B140A]" onClick={() => set((k) => k + 1)}>
+      <div className="@container absolute bottom-0 right-0 aspect-square h-[max(100cqh,100cqw)] w-[max(100cqh,100cqw)]">
+        <Img n="t-trophy.webp" className="absolute inset-0 h-full w-full" />
+        <p key={n} className="splat absolute left-[55.5%] top-[64%] flex h-[18%] w-[27.5%] items-center justify-center text-center font-serif text-[3.7cqw] font-bold leading-[1.15] text-[#F0C75E]">{WINNERS[n % WINNERS.length]}</p>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[42%] bg-gradient-to-b from-[#E6DAC4] from-35% to-transparent" />
+      <p className="f-anton absolute inset-x-6 top-6 text-[min(17cqw,15cqh)] uppercase leading-[1]">And the<br />winner is</p>
+      <Hint dark off={n > 0}>Tap to engrave</Hint>
+    </div>
+  );
+}
+
+function Windsor() {
+  const [p, set] = useState({ u: 0.5, x: 0, y: 0 });
+  const [on, setOn] = useState(false);
+  return (
+    <div className="@container absolute inset-0 touch-pan-y select-none overflow-hidden bg-[#DEDEDC] text-[#16210A]" onPointerMove={(e) => { const q = at(e); setOn(true); set({ u: Math.max(0, Math.min(1, q.u)), x: q.x, y: q.y }); }}>
+      <p className="f-titan absolute inset-x-6 top-6 text-[min(10.5cqw,11.5cqh)] leading-[1]">One treat.<br />Seven friends.</p>
+      <div className="absolute bottom-[3%] left-1/2 h-[66%] transition-transform duration-500 ease-out [aspect-ratio:1532/650]" style={{ transform: `translateX(-50%) translateX(calc((50% - 50cqw) * ${1 - p.u * 2}))` }}>
+        <Img n="t-dogs.webp" className="h-full w-full max-w-none" />
+      </div>
+      <svg viewBox="0 0 120 60" className={`pointer-events-none absolute left-0 top-0 z-10 h-12 w-24 drop-shadow-[0_8px_8px_rgba(0,0,0,.3)] transition-opacity ${on ? "" : "opacity-0"}`} style={{ transform: `translate(${p.x - 48}px, ${p.y - 60}px) rotate(-18deg)` }} aria-hidden>
+        <path d="M28 20a13 13 0 1 0-15 10 13 13 0 1 0 15 10h64a13 13 0 1 0 15-10 13 13 0 1 0-15-10z" fill="#E9A34B" stroke="#A9651B" strokeWidth="3" strokeLinejoin="round" />
+      </svg>
+      <Hint dark off={on}>Slide the treat</Hint>
+    </div>
+  );
+}
+
+
 export const covers: Record<string, { el: ReactNode }> = {
   "ronnies-garage": { el: <Ronnie /> },
   "titan-eye": { el: <Titan /> },
@@ -1006,6 +1083,11 @@ export const covers: Record<string, { el: ReactNode }> = {
   tapout: { el: <Tapout /> },
   preyas: { el: <Preyas /> },
   inexterp: { el: <Inext /> },
+  "home-era": { el: <HomeEra /> },
+  folktales: { el: <Folktales /> },
+  kirandeep: { el: <Kirandeep /> },
+  "jiya-jr": { el: <Jiya /> },
+  windsor: { el: <Windsor /> },
 };
 /** The order on the wall. The first eight show before "Show all" is pressed. */
 export const coverOrder = [
@@ -1016,22 +1098,27 @@ export const coverOrder = [
   "tokii",
   "lure",
   "sethi-watch",
+  "home-era",
   "label-dua",
   "carpet-live",
   "tapout",
   "seat-armour",
+  "windsor",
   "jeveleir",
   "nutri-haul",
   "preyas",
   "sita-ram",
+  "kirandeep",
   "family-cottage",
   "pushpanjali",
   "aura-tisana",
   "inexterp",
   "heal-foods",
+  "folktales",
   "nooranshi",
   "mamta-saree",
   "bharat-bee",
+  "jiya-jr",
   "mactac",
   "starveda",
   "sweet-n-savoury",
