@@ -47,6 +47,9 @@ export default function SiteLayout({
       "https://www.linkedin.com/in/aman-agarwal17/",
       "https://www.instagram.com/go_digital_agency.in/",
       "https://www.linkedin.com/company/go-digital-agencyy/",
+      "https://clutch.co/profile/go-digital-3",
+      "https://www.designrush.com/agency/profile/go-digital",
+      "https://www.sortlist.com/agency/go-digital-23",
     ],
     knowsAbout: [
       "Digital Marketing",
