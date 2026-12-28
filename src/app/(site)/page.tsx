@@ -34,6 +34,20 @@ async function getRecentPosts() {
   return client.fetch(query);
 }
 
+// Big brands always come first, in this order; the rest follow, newest first
+const PINNED_BRANDS = ["raymond", "titan eye", "sita ram diwan chand", "sethi watch"];
+function pinBigBrandsFirst<T extends { brand?: string }>(projects: T[]): T[] {
+  const rank = (p: T) => {
+    const b = (p.brand || "").toLowerCase();
+    const i = PINNED_BRANDS.findIndex((name) => b.startsWith(name));
+    return i === -1 ? PINNED_BRANDS.length : i;
+  };
+  return projects
+    .map((p, i) => ({ p, i }))
+    .sort((x, y) => rank(x.p) - rank(y.p) || x.i - y.i)
+    .map(({ p }) => p);
+}
+
 // Fetch ALL projects
 async function getFeaturedProjects() {
   const query = `
@@ -45,7 +59,10 @@ async function getFeaturedProjects() {
       "image": bannerImage.asset->url
     }
   `;
-  return client.fetch(query);
+  const projects = await client.fetch<
+    { id: string; brand: string; industry: string; result: string; image: string }[]
+  >(query);
+  return pinBigBrandsFirst(projects);
 }
 
 // 3. MAKE THE PAGE ASYNC
