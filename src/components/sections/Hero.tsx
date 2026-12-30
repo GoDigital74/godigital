@@ -14,7 +14,7 @@ export function Hero() {
         {/* Headline: Black text with Blue highlight, revealed letter-by-letter */}
         <SplitText
           tag="h1"
-          text="We Build Brands That People Remember."
+          text="Go Digital: We Build Brands That People Remember."
           className="mb-4 text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#0A0A0A] md:mb-6"
           splitType="chars"
           delay={25}
@@ -26,7 +26,7 @@ export function Hero() {
           rootMargin="-100px"
           textAlign="center"
         >
-          We Build <span className="text-[#6495ED]">Brands</span>
+          Go Digital: We Build <span className="text-[#6495ED]">Brands</span>
           <br className="hidden md:block" /> That People Remember.
         </SplitText>
 
