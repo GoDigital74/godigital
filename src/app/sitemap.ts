@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { client } from '@/sanity/lib/client';
+import { landingPages } from '@/lib/landing-pages';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.godigitalagency.in"
@@ -39,7 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/solutions/brand-systems',
     '/insights', 
     '/careers', 
-    '/contact'
+    '/contact',
+    ...landingPages.map((p) => p.href),
   ];
 
   const staticRoutes = staticPaths.map((route) => ({
