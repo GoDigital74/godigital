@@ -5,5 +5,6 @@ export const landingPages = [
   { href: "/performance-marketing-agency-delhi", label: "Performance Marketing Agency in Delhi" },
   { href: "/social-media-marketing-agency-delhi", label: "Social Media Marketing Agency in Delhi" },
   { href: "/digital-marketing-agency-east-delhi", label: "Digital Marketing Agency in East Delhi (Shahdara)" },
+  { href: "/meta-ads-agency-delhi", label: "Meta Ads Agency in Delhi" },
   { href: "/digital-marketing-agency-dubai", label: "Digital Marketing Agency for Dubai & UAE Brands" },
 ];
